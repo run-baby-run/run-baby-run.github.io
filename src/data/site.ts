@@ -99,4 +99,14 @@ export const leaders: Person[] = [
     strava: '171132769',
     alt: 'Har Hov sitting on the road after a race, biting his finisher medal',
   },
+  {
+    name: 'Arman',
+    surname: 'Hovsepyan',
+    role: 'Run leader',
+    file: 'arman.jpg',
+    strava: '1921973238',
+    alt: 'Arman taking a mirror selfie in the gym, phone held up in front of his face',
+    // Square source: nudge the 3:4 crop right to keep his face in frame.
+    focus: '58% center',
+  },
 ];

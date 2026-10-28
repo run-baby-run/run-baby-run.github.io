@@ -50,7 +50,7 @@ const resolve = (person: Person) => {
       <figcaption>All three, same shirt, same idea.</figcaption>
     </figure>
 
-    <div class="leaders">
+    <div class:list={['leaders', { 'leaders--many': leaders.length > 1 }]}>
       <div class="leaders__intro">
         <h3 class="leaders__title">{leaders.length > 1 ? 'Run leaders' : 'Run leader'}</h3>
         <p class="leaders__note">
@@ -140,6 +140,15 @@ const resolve = (person: Person) => {
     grid-template-columns: 1fr;
   }
 
+  /* Two or more: give the cards the wider column and sit them side by side. */
+  .leaders--many {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .leaders--many .people--leaders {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
   @media (max-width: 700px) {
     .leaders {
       grid-template-columns: 1fr;
@@ -148,6 +157,10 @@ const resolve = (person: Person) => {
 
     .people--leaders {
       max-width: 280px;
+    }
+
+    .leaders--many .people--leaders {
+      max-width: 560px;
     }
   }
 
