@@ -815,6 +815,23 @@ export const stats: AthleteStats[] = [
     thisYear: { activities: 25, distanceKm: 175.9, time: '18h 59m', elevationM: 775 },
     allTime: { activities: 34, distanceKm: 233, time: '24h 56m', elevationM: 1228 },
   },
+  {
+    member: 'Vesal',
+    stravaName: 'Vesal ✨',
+    location: 'Yerevan',
+    captured: '3 November 2026',
+    recent: { activitiesPerWeek: 2, distancePerWeekKm: 7.4, timePerWeek: '50m 20s', elevationPerWeekM: 64 },
+    bests: [
+      { label: '400m', time: '2:17' },
+      { label: '½ mile', time: '4:58' },
+      { label: '1K', time: '6:16' },
+      { label: '1 mile', time: '10:45' },
+      { label: '2 mile', time: '23:22' },
+      { label: '5K', time: '36:35' },
+    ],
+    thisYear: { activities: 14, distanceKm: 57.9, time: '6h 44m', elevationM: 459 },
+    allTime: { activities: 14, distanceKm: 57.9, time: '6h 44m', elevationM: 459 },
+  },
 ];
 
 /**
