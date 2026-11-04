@@ -24,17 +24,25 @@ export interface Totals {
 export interface AthleteStats {
   /** Matches a name in members.ts, or a founder/leader in site.ts. */
   member: string;
-  stravaName: string;
+  /** Absent for someone who isn't on Strava; see `source`. */
+  stravaName?: string;
   location?: string;
-  recent: {
+  /**
+   * Where the figures come from, for someone not on Strava: a time they sent
+   * the club, with no weekly or yearly figures behind it. Such an entry has
+   * bests only, ranks on the distance boards, and is left out of the totals
+   * boards and the club-wide sums.
+   */
+  source?: string;
+  recent?: {
     activitiesPerWeek: number;
     distancePerWeekKm: number;
     timePerWeek: string;
     elevationPerWeekM: number;
   };
   bests: Best[];
-  thisYear: Totals;
-  allTime: Totals;
+  thisYear?: Totals;
+  allTime?: Totals;
   highlight?: string;
   /**
    * Strava athlete id. Only needed for people not yet on the members page
@@ -848,6 +856,23 @@ export const stats: AthleteStats[] = [
     allTime: { activities: 6, distanceKm: 67.1, time: '6h 51m', elevationM: 274 },
   },
   {
+    member: 'Armaghan',
+    stravaName: 'armaghan ghasemi',
+    location: 'Yerevan',
+    captured: '4 November 2026',
+    recent: { activitiesPerWeek: 2, distancePerWeekKm: 7.9, timePerWeek: '1h 1m', elevationPerWeekM: 60 },
+    bests: [
+      { label: '400m', time: '2:23' },
+      { label: '½ mile', time: '5:08' },
+      { label: '1K', time: '6:29' },
+      { label: '1 mile', time: '11:49' },
+      { label: '2 mile', time: '23:57' },
+      { label: '5K', time: '37:46' },
+    ],
+    thisYear: { activities: 10, distanceKm: 42.1, time: '5h 21m', elevationM: 323 },
+    allTime: { activities: 10, distanceKm: 42.1, time: '5h 21m', elevationM: 323 },
+  },
+  {
     member: 'Elena',
     stravaName: 'Elena Avakian',
     location: 'Yerevan',
@@ -919,6 +944,17 @@ export const stats: AthleteStats[] = [
     allTime: { activities: 16, distanceKm: 84.2, time: '8h 37m', elevationM: 224 },
   },
   {
+    member: 'Sergey',
+    source: 'his watch, sent to the club chat',
+    captured: '3 November 2026',
+    bests: [
+      // 21.32 km in 1:46:02 at 4:58/km, carried down to 21.0975 km at that
+      // pace, the way Strava's best efforts are the fastest stretch of the
+      // distance inside a longer run (as Har Hov's marathon is).
+      { label: 'Half-Marathon', time: '1:44:56' },
+    ],
+  },
+  {
     member: 'Sona',
     stravaName: 'Sona Aznawooddian',
     location: 'Yerevan',
@@ -934,7 +970,8 @@ export const stats: AthleteStats[] = [
     ],
     thisYear: { activities: 3, distanceKm: 14.0, time: '1h 32m', elevationM: 96 },
     allTime: { activities: 3, distanceKm: 14.0, time: '1h 32m', elevationM: 96 },
-  },  {
+  },
+  {
     member: 'Zuzana',
     stravaName: 'Zuzana Urbanová',
     captured: '4 November 2026',

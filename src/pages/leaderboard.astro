@@ -14,9 +14,12 @@ const boards = RANKED.map((label) => ({ label, rows: ranking(label) })).filter(
   (b) => b.rows.length >= 3
 );
 
-const byDistance = [...stats].sort((a, b) => b.thisYear.distanceKm - a.thisYear.distanceKm);
-const byElevation = [...stats].sort((a, b) => b.thisYear.elevationM - a.thisYear.elevationM);
-const byWeek = [...stats].sort((a, b) => b.recent.distancePerWeekKm - a.recent.distancePerWeekKm);
+// Someone with only a race time sent to the club has no totals to rank.
+type Tracked = (typeof stats)[number] & Required<Pick<(typeof stats)[number], 'recent' | 'thisYear' | 'allTime'>>;
+const tracked = stats.filter((a): a is Tracked => !!(a.recent && a.thisYear && a.allTime));
+const byDistance = [...tracked].sort((a, b) => b.thisYear.distanceKm - a.thisYear.distanceKm);
+const byElevation = [...tracked].sort((a, b) => b.thisYear.elevationM - a.thisYear.elevationM);
+const byWeek = [...tracked].sort((a, b) => b.recent.distancePerWeekKm - a.recent.distancePerWeekKm);
 
 /*
  * The distances that get a podium at the top of the page, in order.
@@ -38,17 +41,17 @@ const totalsBoards = [
   {
     heading: 'Kilometres this year',
     rows: byDistance,
-    value: (a: (typeof stats)[number]) => a.thisYear.distanceKm.toLocaleString('en'),
+    value: (a: Tracked) => a.thisYear.distanceKm.toLocaleString('en'),
   },
   {
     heading: 'Metres climbed this year',
     rows: byElevation,
-    value: (a: (typeof stats)[number]) => a.thisYear.elevationM.toLocaleString('en'),
+    value: (a: Tracked) => a.thisYear.elevationM.toLocaleString('en'),
   },
   {
     heading: 'Kilometres a week, right now',
     rows: byWeek,
-    value: (a: (typeof stats)[number]) => String(a.recent.distancePerWeekKm),
+    value: (a: Tracked) => String(a.recent.distancePerWeekKm),
   },
 ];
 ---

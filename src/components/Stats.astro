@@ -7,9 +7,9 @@ import { members, EARTH_CIRCUMFERENCE_KM, EVEREST_M } from '../data/club';
 // their own whenever the numbers are next refreshed.
 const total = athletes.reduce(
   (sum, a) => ({
-    km: sum.km + a.allTime.distanceKm,
-    metres: sum.metres + a.allTime.elevationM,
-    activities: sum.activities + a.allTime.activities,
+    km: sum.km + (a.allTime?.distanceKm ?? 0),
+    metres: sum.metres + (a.allTime?.elevationM ?? 0),
+    activities: sum.activities + (a.allTime?.activities ?? 0),
   }),
   { km: 0, metres: 0, activities: 0 }
 );

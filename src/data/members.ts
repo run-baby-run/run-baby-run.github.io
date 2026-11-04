@@ -18,6 +18,7 @@ const entries: Member[] = [
   { name: 'Albert', file: 'albert.jpg', strava: '592542785' },
   { name: 'Aliya', file: 'aliya.jpg', strava: '41543857' },
   { name: 'Aram', file: 'aram.jpg', strava: '169364936' },
+  { name: 'Armaghan', file: 'armaghan.jpg', strava: '818072639' },
   { name: 'Arman', file: 'arman.jpg', strava: '1921973238' },
   { name: 'Ashot', file: 'ashot.jpg', strava: '776905918' },
   { name: 'Avak', file: 'avak.jpg', strava: '351549088' },

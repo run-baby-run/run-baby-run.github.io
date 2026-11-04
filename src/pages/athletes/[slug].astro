@@ -42,7 +42,7 @@ const strava = (person && 'strava' in person ? person.strava : undefined) ?? ath
 const totals = [
   { label: 'This year', value: athlete.thisYear },
   { label: 'All time', value: athlete.allTime },
-];
+].filter((block) => block.value);
 ---
 
 <Base
@@ -63,9 +63,13 @@ const totals = [
         <div class="hero__copy">
           <p class="eyebrow hero__eyebrow">{role}</p>
           <h1>{athlete.member}</h1>
-          <p class="hero__strava">
-            {athlete.stravaName}{athlete.location ? ` · ${athlete.location}` : ''}
-          </p>
+          {
+            athlete.stravaName && (
+              <p class="hero__strava">
+                {athlete.stravaName}{athlete.location ? ` · ${athlete.location}` : ''}
+              </p>
+            )
+          }
           {athlete.highlight && <p class="hero__highlight">{athlete.highlight}</p>}
           <StravaLink id={strava} label="View on Strava" />
         </div>
@@ -91,6 +95,7 @@ const totals = [
             </table>
           </div>
 
+          {athlete.recent && (
           <div class="panel">
             <h2 class="panel__title">Last four weeks</h2>
             <dl class="figures">
@@ -105,19 +110,24 @@ const totals = [
                 <>
                   <h2 class="panel__title panel__title--spaced">{block.label}</h2>
                   <dl class="figures">
-                    <div><dt>Activities</dt><dd>{block.value.activities}</dd></div>
-                    <div><dt>Distance</dt><dd>{block.value.distanceKm.toLocaleString('en')} km</dd></div>
-                    <div><dt>Time</dt><dd>{block.value.time}</dd></div>
-                    <div><dt>Climbing</dt><dd>{block.value.elevationM.toLocaleString('en')} m</dd></div>
+                    <div><dt>Activities</dt><dd>{block.value!.activities}</dd></div>
+                    <div><dt>Distance</dt><dd>{block.value!.distanceKm.toLocaleString('en')} km</dd></div>
+                    <div><dt>Time</dt><dd>{block.value!.time}</dd></div>
+                    <div><dt>Climbing</dt><dd>{block.value!.elevationM.toLocaleString('en')} m</dd></div>
                   </dl>
                 </>
               ))
             }
           </div>
+          )}
         </div>
 
         <p class="note">
-          Figures from Strava, captured {athlete.captured ?? captured}. Best efforts are Strava's own estimates.
+          {
+            athlete.source
+              ? `From ${athlete.source}, ${athlete.captured ?? captured}.`
+              : `Figures from Strava, captured ${athlete.captured ?? captured}. Best efforts are Strava's own estimates.`
+          }
           <a href="/leaderboard/">See the club leaderboard →</a>
         </p>
       </div>
