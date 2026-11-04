@@ -25,6 +25,12 @@ export const ARTEFACTS = {
   // the fastest 42.195 km inside a longer run. Drop this once the full
   // activity is restored on Strava.
   'Har Hov': { add: { Marathon: '3:32:12' } },
+  // A 1:08 400m, 2:15 half mile and 3:34 1K, all under 3:35/km, from a runner
+  // whose mile is 6:53 and 5K 22:39. One GPS jump, not efforts he ran.
+  Lyova: { drop: ['400m', '½ mile', '1K'] },
+  // A 16:48 5K is quicker than her 20:13 two mile, and the 1:10 400m is
+  // 2:55/km against a 5:32/km mile. Both dropped.
+  Mahsa: { drop: ['400m', '5K'] },
 };
 
 export function deArtefact(member, bests) {
