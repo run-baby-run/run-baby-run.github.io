@@ -902,6 +902,23 @@ export const stats: AthleteStats[] = [
     allTime: { activities: 8, distanceKm: 32.8, time: '3h 25m', elevationM: 213 },
   },
   {
+    member: 'Nika',
+    stravaName: 'Nika Makhatadze',
+    captured: '4 November 2026',
+    recent: { activitiesPerWeek: 2, distancePerWeekKm: 5.7, timePerWeek: '36m 18s', elevationPerWeekM: 37 },
+    bests: [
+      { label: '400m', time: '1:49' },
+      { label: '½ mile', time: '3:55' },
+      { label: '1K', time: '4:57' },
+      { label: '1 mile', time: '8:23' },
+      { label: '2 mile', time: '18:06' },
+      { label: '5K', time: '28:52' },
+      { label: '10K', time: '59:35' },
+    ],
+    thisYear: { activities: 15, distanceKm: 74.8, time: '7h 40m', elevationM: 197 },
+    allTime: { activities: 16, distanceKm: 84.2, time: '8h 37m', elevationM: 224 },
+  },
+  {
     member: 'Sona',
     stravaName: 'Sona Aznawooddian',
     location: 'Yerevan',
