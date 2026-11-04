@@ -31,6 +31,9 @@ export const ARTEFACTS = {
   // A 16:48 5K is quicker than her 20:13 two mile, and the 1:10 400m is
   // 2:55/km against a 5:32/km mile. Both dropped.
   Mahsa: { drop: ['400m', '5K'] },
+  // Her short efforts run from 2:22/km (a 57s 400m) to 4:00/km (a 12:52 two
+  // mile), against a 4:31/km 5K and a 3:32 marathon. GPS, not efforts she ran.
+  Zuzana: { drop: ['400m', '½ mile', '1K', '1 mile', '2 mile'] },
 };
 
 export function deArtefact(member, bests) {

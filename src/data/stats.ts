@@ -934,6 +934,25 @@ export const stats: AthleteStats[] = [
     ],
     thisYear: { activities: 3, distanceKm: 14.0, time: '1h 32m', elevationM: 96 },
     allTime: { activities: 3, distanceKm: 14.0, time: '1h 32m', elevationM: 96 },
+  },  {
+    member: 'Zuzana',
+    stravaName: 'Zuzana Urbanová',
+    captured: '4 November 2026',
+    recent: { activitiesPerWeek: 2, distancePerWeekKm: 17.9, timePerWeek: '1h 45m', elevationPerWeekM: 146 },
+    bests: [
+      // Strava's 400m (57s), ½ mile (2:16), 1K (2:49), mile (4:53) and two mile
+      // (12:52) are dropped: 2:22-4:00/km against a 4:31/km 5K. See ARTEFACTS.
+      { label: '5K', time: '22:33' },
+      { label: '10K', time: '47:00' },
+      { label: '15K', time: '1:11:31' },
+      { label: '10 mile', time: '1:16:45' },
+      { label: '20K', time: '1:36:18' },
+      { label: 'Half-Marathon', time: '1:41:51' },
+      { label: '30K', time: '2:27:15' },
+      { label: 'Marathon', time: '3:32:22' },
+    ],
+    thisYear: { activities: 99, distanceKm: 759.5, time: '72h 19m', elevationM: 6515 },
+    allTime: { activities: 616, distanceKm: 5501.8, time: '532h 57m', elevationM: 65168 },
   },
 ];
 
