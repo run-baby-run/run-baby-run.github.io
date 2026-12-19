@@ -68,7 +68,6 @@ Pushing to `main` deploys on Vercel. `db/schema.sql` is the database schema;
 
 ### Custom domain
 
-Cloudflare manages DNS. Both `@` and `www` should point to the DNS-only
-CNAME target shown by `vercel domains verify runbabyrun.fun`. Keep unrelated
-records intact. Check HTTPS on both hosts and the redirect from `/admin` to
-the sign-in page before retiring the GitHub Pages fallback.
+Cloudflare manages DNS. The apex and `www` use the DNS-only Vercel CNAME
+target. Vercel redirects `www` to the apex and preserves the request path.
+Check each host with `vercel domains verify` after changing DNS.
