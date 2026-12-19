@@ -14,10 +14,10 @@ export function resolvePhotos(items: Selection[], date: string): Picture[] {
   });
 }
 
-export function diaryPhotos(entry: { date: string; pictures?: Selection[]; photos?: number; photosAfter?: string }) {
-  if (entry.pictures) return resolvePhotos(entry.pictures, entry.date).filter(p => !hiddenFromDiary.has(p.id));
+export function diaryPhotos(entry: { date: string; pictures?: Selection[]; photos?: number; photosAfter?: string }, excluded = hiddenFromDiary) {
+  if (entry.pictures) return resolvePhotos(entry.pictures, entry.date).filter(p => !excluded.has(p.id));
   if (!entry.photos) return [];
-  return photos.filter(p => p.date === entry.date && !hiddenFromDiary.has(p.id)
+  return photos.filter(p => p.date === entry.date && !excluded.has(p.id)
     && !similarToOthers.has(p.id) && (!entry.photosAfter || p.time >= entry.photosAfter)).slice(0, entry.photos);
 }
 

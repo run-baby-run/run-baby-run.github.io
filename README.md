@@ -24,8 +24,13 @@ with `isMobile: true`) when checking anything below that width.
 
 Use the admin dashboard: **runbabyrun.fun/admin**, one shared password
 (`ADMIN_PASSWORD` on Vercel). It edits members and their photos, founders and
-leaders, Strava stats and bests, races, the diary, the blog, hidden photos and
+leaders, Strava stats and bests, races, the diary, the blog, the gallery and
 the site settings (tagline, links, weekly runs, club size).
+
+In **Gallery**, filter by month or visibility. **Make gallery only** keeps a
+photo public in the gallery and excludes it from the diary, races and homepage.
+Use **Allow elsewhere** to make it eligible again. The optional reason is for
+admins. Open **Edit uploaded sets** to manage uploads by date.
 
 Use **Gallery → New photo set** to upload several photos under one date.
 Diary entries accept uploads and selections from the archive or saved uploads.

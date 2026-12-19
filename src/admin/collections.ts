@@ -183,7 +183,7 @@ export const collections: Collection[] = [
     name: 'gallery',
     label: 'Gallery',
     singular: 'photo set',
-    description: 'Upload photos together by date or add photos from the diary. Saved sets appear in the public gallery.',
+    description: 'Browse photos, upload new sets and choose where photos can appear.',
     file: 'gallery',
     order: 'date',
     fields: [
@@ -249,22 +249,22 @@ export const collections: Collection[] = [
     title: (d) => d.title,
     subtitle: (d) => `#${d.order} · /blog/${d.slug}`,
   },
-  {
-    name: 'hidden',
-    label: 'Hidden photos',
-    singular: 'hidden photo',
-    description: 'Photographs never chosen to represent a day in the diary, races or home page. They stay in the gallery.',
-    file: 'hidden',
-    order: 'position',
-    fields: [
-      { key: 'photoId', label: 'Photo id', type: 'text', required: true, placeholder: '2026-05-10-16', help: PHOTO_ID_HELP },
-      { key: 'note', label: 'Why', type: 'text', placeholder: 'the same moment as -04' },
-    ],
-    title: (d) => d.photoId,
-    subtitle: (d) => d.note ?? '',
-    thumbPhotoId: (d) => d.photoId,
-  },
 ];
+
+// Retain the existing storage and API for gallery visibility and its notes.
+const visibility: Collection = {
+  name: 'hidden',
+  label: 'Gallery',
+  singular: 'gallery restriction',
+  description: 'Keep a photo in the public gallery only.',
+  file: 'hidden',
+  order: 'position',
+  fields: [
+    { key: 'photoId', label: 'Photo', type: 'text', required: true },
+    { key: 'note', label: 'Reason', type: 'text' },
+  ],
+  title: d => d.note || 'Gallery only',
+};
 
 /** The one-off settings document, edited on its own page. */
 export const settings: Collection = {
@@ -311,7 +311,7 @@ export const settings: Collection = {
   title: () => 'Settings',
 };
 
-export const collectionByName = new Map([...collections, settings].map((c) => [c.name, c]));
+export const collectionByName = new Map([...collections, settings, visibility].map((c) => [c.name, c]));
 
 /**
  * Tidy a document the form produced and check it against its fields.

@@ -1,4 +1,5 @@
 ---
+import { photos } from '../../data/gallery';
 import Admin from '../../layouts/Admin.astro';
 import { collections, collectionByName } from '../../admin/collections';
 import { counts, editsSince } from '../../lib/server/db';
@@ -35,7 +36,7 @@ const editTitle = (e: (typeof edits)[number]) => {
     {
       collections.map((c) => (
         <a class="card tile" href={`/admin/${c.name}`}>
-          <strong>{n[c.name] ?? 0}</strong>
+          <strong>{c.name === 'gallery' ? photos.length : n[c.name] ?? 0}</strong>
           <span>{c.label}</span>
           <small class="muted">{c.description}</small>
         </a>
@@ -68,7 +69,7 @@ const editTitle = (e: (typeof edits)[number]) => {
               {e.deleted ? (
                 <span><s>{editTitle(e)}</s> <em class="muted">deleted</em></span>
               ) : (
-                <a href={e.collection === 'settings' ? '/admin/settings' : `/admin/${e.collection}/${e.id}`}>{editTitle(e)}</a>
+                <a href={e.collection === 'hidden' ? '/admin/gallery?show=only' : e.collection === 'settings' ? '/admin/settings' : `/admin/${e.collection}/${e.id}`}>{editTitle(e)}</a>
               )}
               <small class="muted">
                 {collectionByName.get(e.collection)?.label} · {when(e.at)}

@@ -6,6 +6,7 @@ import { getItem } from '../../../lib/server/db';
 
 export const prerender = false;
 
+if (Astro.params.collection === 'hidden') return Astro.redirect('/admin/gallery?show=only');
 const collection = collectionByName.get(Astro.params.collection!);
 if (!collection || collection.name === 'settings') return new Response('Not found', { status: 404 });
 

@@ -1,0 +1,153 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { listItems } from '../../lib/server/db';
+import { photos } from '../../data/library';
+import { full, resolvePhotos, thumbnail, type Picture } from '../../data/photoSelection';
+
+export const prerender = false;
+const [sets, restrictions] = await Promise.all([listItems('gallery'), listItems('hidden')]);
+const only = new Map(restrictions.map(r => [r.data.photoId as string, r]));
+const library = new Map<string, Picture>(photos.map(p => [p.id, p]));
+const owners = new Map<string, string>();
+sets.sort((a,b) => b.data.date.localeCompare(a.data.date));
+for (const set of sets) {
+  for (const p of resolvePhotos(set.data.pictures, set.data.date)) {
+    library.set(p.id, p);
+    owners.set(p.id, set.id);
+  }
+}
+const all = [...library.values()].sort((a,b) => b.date.localeCompare(a.date));
+const months = [...new Set(all.map(p => p.month))];
+const params = Astro.url.searchParams;
+const month = months.find(m => m === params.get('month')) ?? '';
+const show = params.get('show');
+const filtered = all.filter(p => (!month || p.month === month)
+  && (show === 'only' ? only.has(p.id) : show === 'available' ? !only.has(p.id) : true));
+const size = 48;
+const pages = Math.max(1, Math.ceil(filtered.length / size));
+const page = Math.max(1, Math.min(pages, Math.floor(Number(params.get('page'))) || 1));
+const start = (page - 1) * size;
+const link = (n: number) => {
+  const search = new URLSearchParams(params);
+  search.set('page', String(n));
+  return '?' + search.toString();
+};
+const monthLabel = (value: string) => new Date(value + '-01T12:00Z').toLocaleDateString('en-GB', {
+  month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+---
+<Admin title="Gallery" current="gallery">
+  <div class="head">
+    <div>
+      <h1>Gallery</h1>
+      <p class="muted">All photos here are public. <strong>Gallery only</strong> keeps a photo out of the diary, races and homepage.</p>
+    </div>
+    <a class="btn primary" href="/admin/gallery/new">+ New photo set</a>
+  </div>
+  {sets.length > 0 && (
+    <details class="sets">
+      <summary>Edit uploaded sets ({sets.length})</summary>
+      {sets.map(set => <a href={`/admin/gallery/${set.id}`}>{set.data.date} · {set.data.pictures.length} photos</a>)}
+    </details>
+  )}
+  <form class="filters" method="get">
+    <select name="show" aria-label="Visibility">
+      <option value="">All photos ({all.length})</option>
+      <option value="only" selected={show === 'only'}>Gallery only ({all.filter(p => only.has(p.id)).length})</option>
+      <option value="available" selected={show === 'available'}>Available elsewhere</option>
+    </select>
+    <select name="month" aria-label="Month">
+      <option value="">All months</option>
+      {months.map(m => <option value={m} selected={m === month}>{monthLabel(m)}</option>)}
+    </select>
+    <button class="btn" type="submit">Filter</button>
+    <a href="/gallery" target="_blank" rel="noopener">View public gallery ↗</a>
+  </form>
+  <div class="paging">
+    <span>{filtered.length ? `${start + 1}–${Math.min(start + size, filtered.length)} of ${filtered.length}` : 'No photos match these filters.'}</span>
+    {page > 1 && <a class="btn small" href={link(page-1)}>← Previous</a>}
+    {page < pages && <a class="btn small" href={link(page+1)}>Next →</a>}
+  </div>
+  <div class="library">
+    {filtered.slice(start,start+size).map((photo,i) => {
+      const row = only.get(photo.id);
+      const set = owners.get(photo.id);
+      const label = `Photo ${start+i+1} from ${photo.date}`;
+      return (
+        <article class:list={['tile', { restricted: !!row }]} data-photo={photo.id} data-row={row?.id}>
+          <a class="preview" href={full(photo)} target="_blank" rel="noopener">
+            <img src={thumbnail(photo)} loading="lazy" alt={label} />
+            {row && <strong>Gallery only</strong>}
+          </a>
+          <div class="controls">
+            <time>{photo.date}</time>
+            {set && <a href={`/admin/gallery/${set}`}>Edit set</a>}
+            <details>
+              <summary>{row?.data.note ? 'View reason' : 'Add reason'}</summary>
+              <textarea aria-label={`Reason for ${label}`} rows="3" placeholder="Optional reason">{row?.data.note ?? ''}</textarea>
+              {row && <button class="link" data-action="note">Save reason</button>}
+            </details>
+            <button class="btn small" data-action={row ? 'restore' : 'restrict'}>
+              {row ? 'Allow elsewhere' : 'Make gallery only'}
+            </button>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  {pages > 1 && <div class="paging">
+    <span>Page {page} of {pages}</span>
+    {page > 1 && <a class="btn small" href={link(page-1)}>← Previous</a>}
+    {page < pages && <a class="btn small" href={link(page+1)}>Next →</a>}
+  </div>}
+</Admin>
+
+<script>
+  import { api, toastNext } from '../../admin/client';
+  const library = document.querySelector<HTMLElement>('.library')!;
+  library.addEventListener('click', async event => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button[data-action]');
+    if (!button || library.inert) return;
+    const card = button.closest<HTMLElement>('[data-photo]')!;
+    const { photo, row } = card.dataset;
+    const note = card.querySelector('textarea')!.value;
+    const original = button.textContent;
+    library.inert = true;
+    button.textContent = 'Saving…';
+    try {
+      const result = button.dataset.action === 'restore'
+        ? await api('/api/admin/items?collection=hidden&id=' + encodeURIComponent(row!), { method: 'DELETE' })
+        : await api('/api/admin/items', { method: 'POST', json: {
+            collection: 'hidden', id: row, data: { photoId: photo, note },
+          } });
+      toastNext('Saved. ' + result.publish.detail);
+      location.reload();
+    } catch {
+      library.inert = false;
+      button.textContent = original;
+    }
+  });
+</script>
+
+<style>
+  :global(main), :global(.side) { min-width: 0; }
+  .sets { margin-bottom: 1.25rem; }
+  .sets a { display: block; padding: .3rem; }
+  .filters, .paging { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .filters a { margin-left: auto; }
+  select, textarea { font: inherit; max-width: 100%; padding: .5rem; border: 2px solid; border-radius: 10px; background: white; }
+  .paging { margin: 1rem 0; }
+  .paging span { margin-right: auto; }
+  .library { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(158px,100%),1fr)); gap: .8rem; align-items: start; }
+  .tile { overflow: hidden; border: 2px solid var(--ink); border-radius: var(--radius); background: white; }
+  .restricted { background: #ffe6ef; }
+  .preview { position: relative; display: block; }
+  img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .preview strong { position: absolute; left: .45rem; top: .45rem; background: var(--pink); font-size: .78rem; padding: .2rem .55rem; border-radius: 1rem; border: 1px solid; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .6rem .55rem .85rem; font-size: .85rem; }
+  .controls a { margin-left: auto; }
+  details, textarea { width: 100%; min-width: 0; }
+  summary { cursor: pointer; }
+  textarea { margin-top: .5rem; resize: vertical; }
+  .controls .btn { width: 100%; justify-content: center; padding: .55rem .1rem; }
+</style>

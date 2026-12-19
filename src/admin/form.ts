@@ -10,6 +10,7 @@ import { api, toastNext } from './client';
 type Getter = () => any;
 interface State {
   collection: string;
+  restricted: string[];
   library: (Selection & { date: string })[];
   fields: Field[];
   id: string | null;
@@ -365,6 +366,7 @@ function renderPictures(field: Extract<Field, { type: 'pictures' }>, selected: S
         h('button', { type: 'button', 'aria-label': `${label} photo ${index + 1}`, title: label, onclick, disabled }, text);
       previews.append(h('div', { class: 'photo-card' },
         h('img', { src: thumbnail(p), alt: pendingPhotos.get(p)?.name ?? `Photo ${index + 1}` }),
+        state.restricted.includes(p.id) ? h('a', { href: '/admin/gallery?show=only', target: '_blank' }, 'Gallery only') : null,
         h('div', { class: 'photo-actions' },
           action('Move earlier', '←', () => move(-1), index === 0),
           action('Move later', '→', () => move(1), index === selected.length - 1),

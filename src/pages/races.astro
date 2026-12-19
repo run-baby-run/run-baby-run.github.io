@@ -64,7 +64,7 @@ const pretty = (iso: string) =>
             <DiaryPhotos
               photos={
                 race.photoIds
-                  ? race.photoIds.map((id) => photos.find((p) => p.id === id)!).filter(Boolean)
+                  ? race.photoIds.filter(id => !hiddenFromDiary.has(id)).map((id) => photos.find((p) => p.id === id)!).filter(Boolean)
                   : race.photos
                     ? shotsOn(race.date, race.photosAfter).slice(0, race.photos)
                     : []

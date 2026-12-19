@@ -7,6 +7,7 @@ import { photos } from '../../../data/library';
 
 export const prerender = false;
 
+if (Astro.params.collection === 'hidden') return Astro.redirect('/admin/gallery?show=only');
 const collection = collectionByName.get(Astro.params.collection!);
 if (!collection || collection.name === 'settings') return new Response('Not found', { status: 404 });
 
@@ -35,9 +36,6 @@ const reorderable = collection.order === 'position' && collection.name !== 'post
     <a class="btn primary" href={`/admin/${collection.name}/new`}>+ New {collection.singular}</a>
   </div>
 
-  {collection.name === 'gallery' && <p class="muted">
-    This list shows sets added through the dashboard. <a href="/gallery" target="_blank" rel="noopener">View the full gallery ↗</a>
-  </p>}
   <div class="tools">
     <input type="search" placeholder={`Search ${items.length} ${collection.label.toLowerCase()}…`} data-search />
     {reorderable && <button class="btn small primary" data-save-order hidden>Save new order</button>}
@@ -81,7 +79,7 @@ const reorderable = collection.order === 'position' && collection.name !== 'post
       })
     }
   </ol>
-  {items.length === 0 && <p class="muted">{collection.name === 'gallery' ? 'Choose “New photo set” to upload your first photos.' : 'Nothing here yet.'}</p>}
+  {items.length === 0 && <p class="muted">Nothing here yet.</p>}
 </Admin>
 
 <script>

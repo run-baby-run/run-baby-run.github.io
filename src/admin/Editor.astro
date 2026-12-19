@@ -1,7 +1,6 @@
 ---
 import type { Collection } from './collections';
 import { photos } from '../data/library';
-import { hiddenFromDiary } from '../data/hidden';
 import { diaryPhotos, type Selection } from '../data/photoSelection';
 import { suggestions, listItems } from '../lib/server/db';
 
@@ -16,25 +15,28 @@ const { collection, id, data, updatedAt } = Astro.props;
 const gallery = collection.name === 'gallery';
 const diary = collection.name === 'diary';
 const library = new Map<string, Selection & { date: string }>();
+const excluded = new Set<string>();
 if (gallery || diary) {
-  const [sets, entries] = await Promise.all([listItems('gallery'), listItems('diary')]);
+  const [sets, entries, restrictions] = await Promise.all([listItems('gallery'), listItems('diary'), listItems('hidden')]);
+  for (const row of restrictions) excluded.add(row.data.photoId);
   const published = new Set(sets.flatMap(s => s.data.pictures.map((p: Selection) => p.id)));
   for (const item of [...entries, ...sets]) {
     for (const p of item.data.pictures ?? []) {
-      if (p.url && !hiddenFromDiary.has(p.id) && (!gallery || !published.has(p.id))) library.set(p.id, { ...p, date: item.data.date });
+      if (p.url && (gallery || !excluded.has(p.id)) && (!gallery || !published.has(p.id))) library.set(p.id, { ...p, date: item.data.date });
     }
   }
   if (diary) {
-    for (const { id, date } of photos) if (!hiddenFromDiary.has(id)) library.set(id, { id, date });
+    for (const { id, date } of photos) if (!excluded.has(id)) library.set(id, { id, date });
   }
 }
 const state = {
+  restricted: diary ? (data.pictures ?? []).filter((p: Selection) => excluded.has(p.id)).map((p: Selection) => p.id) : [],
   library: [...library.values()].sort((a,b) => b.date.localeCompare(a.date)),
   collection: collection.name,
   fields: collection.fields,
   id,
   data: diary && !data.pictures ? {
-    ...data, pictures: diaryPhotos({ date: data.date, ...data }).map(p => ({ id: p.id })),
+    ...data, pictures: diaryPhotos({ date: data.date, ...data }, excluded).map(p => ({ id: p.id })),
   } : data,
   suggestions: await suggestions(),
   back: collection.name === 'settings' ? '/admin' : `/admin/${collection.name}`,
