@@ -3,12 +3,14 @@
  * reads it back as a JSON document. Plain DOM, no framework: each field
  * renders itself and returns a function that reads its current value.
  */
+import { thumbnail, type Selection } from '../data/photoSelection';
 import { clean, type Field } from './collections';
 import { api, toastNext } from './client';
 
 type Getter = () => any;
 interface State {
   collection: string;
+  library: (Selection & { date: string })[];
   fields: Field[];
   id: string | null;
   data: Record<string, any>;
@@ -125,6 +127,8 @@ function renderField(field: Field, value: any, mount: HTMLElement): Getter {
       mount.append(labelled(field, input, id));
       return () => input.value.split(',').map((s) => s.trim()).filter(Boolean);
     }
+    case 'pictures':
+      return renderPictures(field, value ?? [], mount, id);
     case 'image':
       return renderImage(field, value, mount, id);
     case 'textarea':
@@ -223,6 +227,7 @@ async function toJpeg(file: File, max: number): Promise<Blob> {
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not read that image'))), 'image/jpeg', 0.88),
   );
@@ -250,19 +255,25 @@ export function mountEditor() {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const { errors } = clean(state.fields, read());
+    if (form.inert) return;
+    const { errors } = clean(state.fields.filter(f => f.type !== 'pictures' || !pendingPhotos.size), read());
     showErrors(errors);
     if (errors.length) return;
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     button.disabled = true;
+    form.inert = true;
+    const original = button.textContent;
     try {
+      await uploadPending(button);
       const res = await api('/api/admin/items', { method: 'POST', json: { collection: state.collection, id: state.id, data: read() } });
       saving = true;
       toastNext(`Saved. ${res.publish.detail}`);
       location.href = state.collection === 'settings' ? '/admin/settings' : state.back;
     } catch (err: any) {
-      if (err.body?.errors) showErrors(err.body.errors);
+      showErrors(err.body?.errors ?? [err.message || 'Could not save. Try again.']);
     } finally {
+      button.textContent = original;
+      form.inert = false;
       button.disabled = false;
     }
   });
@@ -291,4 +302,104 @@ export function mountEditor() {
   });
 
   if (!state.id) root.querySelector<HTMLElement>('input, select, textarea')?.focus();
+}
+
+// Keep local previews out of storage until the editor saves.
+const pendingPhotos = new Map<Selection, File>();
+
+async function uploadPending(button: HTMLButtonElement) {
+  const total = pendingPhotos.size;
+  for (const [photo, file] of pendingPhotos) {
+    button.textContent = `Uploading ${total - pendingPhotos.size + 1} of ${total}…`;
+    const body = new FormData();
+    body.set('folder', 'photos');
+    try {
+      const jpeg = await toJpeg(file, 1920);
+      const bitmap = await createImageBitmap(jpeg);
+      photo.width = bitmap.width;
+      photo.height = bitmap.height;
+      bitmap.close();
+      body.set('file', jpeg, 'photo.jpg');
+      body.set('thumb', await toJpeg(file, 480), 'thumb.jpg');
+    } catch {
+      throw new Error(`Cannot read ${file.name}. Remove it or choose a JPEG, PNG or WebP image.`);
+    }
+    const uploaded = await api('/api/admin/upload', { method: 'POST', body });
+    URL.revokeObjectURL(photo.url!);
+    Object.assign(photo, uploaded);
+    pendingPhotos.delete(photo);
+  }
+  button.textContent = 'Saving…';
+}
+
+function renderPictures(field: Extract<Field, { type: 'pictures' }>, selected: Selection[], mount: HTMLElement, id: string): Getter {
+  const files = h('input', { id, type: 'file', accept: 'image/*', multiple: true });
+  const count = h('strong', { 'aria-live': 'polite' });
+  const previews = h('div', { class: 'photo-grid' });
+  const grid = h('div', { class: 'photo-grid choices' });
+  const month = h('select', { 'aria-label': 'Filter by month' }, h('option', { value: '' }, 'All months'));
+  for (const key of new Set(state.library.map(p => p.date.slice(0, 7)))) {
+    month.append(h('option', { value: key }, new Date(key + '-01T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })));
+  }
+  const browse = h('details', { class: 'photo-browser' },
+    h('summary', {}, state.collection === 'gallery' ? 'Choose from diary uploads' : 'Choose from photo library'), month, grid);
+  const control = h('div', { class: 'photo-picker' }, files, count, previews, browse);
+  mount.append(labelled(field, control, id));
+
+  function remove(p: Selection) {
+    if (pendingPhotos.delete(p)) URL.revokeObjectURL(p.url!);
+    selected.splice(selected.indexOf(p), 1);
+    draw();
+  }
+
+  function draw() {
+    count.textContent = selected.length ? `${selected.length} selected` : 'No photos selected';
+    previews.replaceChildren();
+    selected.forEach((p, index) => {
+      const move = (offset: number) => {
+        selected.splice(index, 1);
+        selected.splice(index + offset, 0, p);
+        draw();
+      };
+      const action = (label: string, text: string, onclick: () => void, disabled = false) =>
+        h('button', { type: 'button', 'aria-label': `${label} photo ${index + 1}`, title: label, onclick, disabled }, text);
+      previews.append(h('div', { class: 'photo-card' },
+        h('img', { src: thumbnail(p), alt: pendingPhotos.get(p)?.name ?? `Photo ${index + 1}` }),
+        h('div', { class: 'photo-actions' },
+          action('Move earlier', '←', () => move(-1), index === 0),
+          action('Move later', '→', () => move(1), index === selected.length - 1),
+          action('Remove', '×', () => remove(p)))));
+    });
+    const ids = new Set(selected.map(p => p.id));
+    grid.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach(btn =>
+      btn.setAttribute('aria-pressed', String(ids.has(btn.dataset.photo!))));
+  }
+
+  function showLibrary() {
+    grid.replaceChildren();
+    for (const p of state.library.filter(p => p.date.startsWith(month.value))) {
+      const onclick = () => {
+        const existing = selected.find(s => s.id === p.id);
+        if (existing) remove(existing);
+        else { selected.push({ ...p }); draw(); }
+      };
+      grid.append(h('button', { type: 'button', class: 'photo-card', 'data-photo': p.id, onclick },
+        h('img', { src: thumbnail(p), alt: '', loading: 'lazy' }), p.date));
+    }
+    if (!grid.childElementCount) grid.append(h('p', { class: 'help' }, 'No new diary uploads to add.'));
+    draw();
+  }
+  browse.ontoggle = () => { if (browse.open && !grid.childElementCount) showLibrary(); };
+  month.onchange = showLibrary;
+  files.onchange = () => {
+    for (const file of Array.from(files.files ?? [])) {
+      const p = { id: crypto.randomUUID(), url: URL.createObjectURL(file) };
+      pendingPhotos.set(p, file);
+      selected.push(p);
+    }
+    files.value = '';
+    draw();
+  };
+  draw();
+  return () => selected;
 }

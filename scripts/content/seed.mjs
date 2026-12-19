@@ -32,7 +32,7 @@ if (count > 0 && !process.argv.includes('--force')) {
 
 const read = async (name) => JSON.parse(await readFile(join(root, 'src/data/content', `${name}.json`), 'utf8'));
 const items = [];
-for (const name of ['members', 'people', 'stats', 'races', 'diary', 'hidden']) {
+for (const name of ['members', 'people', 'stats', 'races', 'diary', 'gallery', 'hidden']) {
   (await read(name)).forEach((data, i) => items.push({ collection: name, id: randomUUID(), position: i, data }));
 }
 items.push({ collection: 'settings', id: 'main', position: 0, data: await read('settings') });

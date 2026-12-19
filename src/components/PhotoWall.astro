@@ -1,5 +1,5 @@
 ---
-import type { Photo } from '../data/library';
+import { full, thumbnail, type Picture as Photo } from '../data/photoSelection';
 
 interface Props {
   photos: Photo[];
@@ -82,9 +82,9 @@ for (const photo of photos) {
           <li class="wall__item" style={`--tilt:${(i % 3) - 1}deg`}>
             <a
               class="shot__link"
-              href={`/photos/${photo.month}/${photo.id}.webp`}
-              data-zoom={`/photos/${photo.month}/${photo.id}.webp`}
-              data-zoom-srcset={`/photos/${photo.month}/${photo.id}.webp ${photo.width}w`}
+              href={full(photo)}
+              data-zoom={full(photo)}
+              data-zoom-srcset={`${full(photo)} ${photo.width}w`}
               data-zoom-w={photo.width}
               data-zoom-h={photo.height}
               data-caption={day(photo.date)}
@@ -92,7 +92,7 @@ for (const photo of photos) {
               aria-label={`Open photo from ${day(photo.date)}`}
             >
               <img
-                src={`/photos/${photo.month}/${photo.id}-t.webp`}
+                src={thumbnail(photo)}
                 alt={`Run Baby Run, ${day(photo.date)}`}
                 width={photo.width}
                 height={photo.height}

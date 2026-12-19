@@ -46,7 +46,7 @@ for (const row of rows) {
 const json = (v) => JSON.stringify(v, null, 2) + '\n';
 await mkdir(contentDir, { recursive: true });
 
-for (const name of ['members', 'people', 'stats', 'races', 'diary', 'hidden']) {
+for (const name of ['members', 'people', 'stats', 'races', 'diary', 'gallery', 'hidden']) {
   await writeFile(join(contentDir, `${name}.json`), json(by.get(name) ?? []));
 }
 

@@ -34,6 +34,7 @@ export interface Entry {
   quote?: { text: string; who?: string };
   /** How many of that day's photographs to show, in the order they were sent. */
   photos?: number;
+  pictures?: import('./photoSelection').Selection[];
   /**
    * Only photographs sent after this time (HH:MM), for a day that held two
    * different things — 14 June was a trail race at lunchtime and the Beat Run

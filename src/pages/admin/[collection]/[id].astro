@@ -16,6 +16,7 @@ if (!isNew && !item) return new Response('Not found', { status: 404 });
 // Sensible starting values for a new item.
 const today = new Date().toISOString().slice(0, 10);
 const blank: Record<string, Record<string, any>> = {
+  gallery: { date: today },
   diary: { date: today, kind: 'run' },
   races: { date: today },
   posts: { updated: today },

@@ -1,6 +1,9 @@
 ---
 import type { Collection } from './collections';
-import { suggestions } from '../lib/server/db';
+import { photos } from '../data/library';
+import { hiddenFromDiary } from '../data/hidden';
+import { diaryPhotos, type Selection } from '../data/photoSelection';
+import { suggestions, listItems } from '../lib/server/db';
 
 interface Props {
   collection: Collection;
@@ -10,15 +13,34 @@ interface Props {
 }
 
 const { collection, id, data, updatedAt } = Astro.props;
+const gallery = collection.name === 'gallery';
+const diary = collection.name === 'diary';
+const library = new Map<string, Selection & { date: string }>();
+if (gallery || diary) {
+  const [sets, entries] = await Promise.all([listItems('gallery'), listItems('diary')]);
+  const published = new Set(sets.flatMap(s => s.data.pictures.map((p: Selection) => p.id)));
+  for (const item of [...entries, ...sets]) {
+    for (const p of item.data.pictures ?? []) {
+      if (p.url && !hiddenFromDiary.has(p.id) && (!gallery || !published.has(p.id))) library.set(p.id, { ...p, date: item.data.date });
+    }
+  }
+  if (diary) {
+    for (const { id, date } of photos) if (!hiddenFromDiary.has(id)) library.set(id, { id, date });
+  }
+}
 const state = {
+  library: [...library.values()].sort((a,b) => b.date.localeCompare(a.date)),
   collection: collection.name,
   fields: collection.fields,
   id,
-  data,
+  data: diary && !data.pictures ? {
+    ...data, pictures: diaryPhotos({ date: data.date, ...data }).map(p => ({ id: p.id })),
+  } : data,
   suggestions: await suggestions(),
   back: collection.name === 'settings' ? '/admin' : `/admin/${collection.name}`,
 };
 const viewUrl =
+  gallery ? '/gallery' :
   id && collection.name === 'posts' ? `/blog/${data.slug}` :
   id && collection.name === 'races' ? '/races' :
   id && collection.name === 'diary' ? '/diary' :
@@ -76,4 +98,28 @@ const viewUrl =
   .bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 0.9rem 0; background: linear-gradient(transparent, var(--cream) 30%); }
   .bar .spacer { flex: 1; }
   .errors { margin: 0; padding: 0.75rem 1rem 0.75rem 2rem; border: 2px solid var(--red); border-radius: 12px; color: var(--red); background: #fff5f3; }
+</style>
+
+<style is:global>
+  .editor, .fields, .field, .photo-picker, main { min-width: 0; }
+  .photo-picker { display: grid; gap: .75rem; }
+  .photo-picker input { width: 100%; min-width: 0; font: inherit; color: transparent; }
+  .photo-picker input::file-selector-button, .photo-browser summary {
+    cursor: pointer; font: inherit; font-weight: 700; background: var(--cream);
+    border: 2px solid var(--ink); padding: .6rem .8rem; border-radius: 10px;
+  }
+  .photo-picker input::file-selector-button { background: var(--pink); color: var(--ink); margin-right: .75rem; }
+  .photo-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  .photo-card { border: 2px solid var(--ink); border-radius: 12px; background: white; overflow: hidden; padding: 0; }
+  .photo-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .photo-actions { display: flex; }
+  .photo-actions button { background: white; flex: 1; font-size: 1.25rem; border: 0; min-height: 42px; }
+  .photo-actions button:enabled:hover { background: var(--pink); }
+  .photo-picker button { cursor: pointer; }
+  .photo-browser select { margin: .7rem 0; }
+  .choices { max-height: 55vh; overflow-y: auto; padding: 4px; }
+  .choices p { grid-column: 1/-1; }
+  .choices button { position: relative; font: inherit; font-size: .85rem; line-height: 2; }
+  .choices button[aria-pressed=true] { background: var(--pink); outline: 3px solid var(--pink); }
+  .choices button[aria-pressed=true]::before { content: '✓'; position: absolute; top: .4rem; right: .4rem; border-radius: 50%; width: 2rem; background: var(--pink); font-weight: bold; }
 </style>

@@ -1,5 +1,6 @@
 ---
-import { photos } from '../data/library';
+import { photos } from '../data/gallery';
+import { full } from '../data/photoSelection';
 import { hiddenFromDiary } from '../data/hidden';
 import { similarToOthers } from '../data/similar';
 
@@ -40,7 +41,7 @@ const day = (iso: string) =>
           <li class="teaser__shot" style={`--tilt:${(i % 3) - 1}deg`}>
             <a href="/gallery/" aria-label={`The gallery — ${photos.length} photos`}>
               <img
-                src={`/photos/${photo.month}/${photo.id}.webp`}
+                src={full(photo)}
                 alt={`Run Baby Run, ${day(photo.date)}`}
                 width={photo.width}
                 height={photo.height}

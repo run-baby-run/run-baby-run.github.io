@@ -1,5 +1,5 @@
 ---
-import type { Photo } from '../data/library';
+import { full, thumbnail, type Picture as Photo } from '../data/photoSelection';
 
 interface Props {
   photos: Photo[];
@@ -24,9 +24,9 @@ const pretty = (iso: string) =>
               these up with no extra wiring. */}
           <a
             class="shot__link"
-            href={`/photos/${photo.month}/${photo.id}.webp`}
-            data-zoom={`/photos/${photo.month}/${photo.id}.webp`}
-            data-zoom-srcset={`/photos/${photo.month}/${photo.id}.webp ${photo.width}w`}
+            href={full(photo)}
+            data-zoom={full(photo)}
+            data-zoom-srcset={`${full(photo)} ${photo.width}w`}
             data-zoom-w={photo.width}
             data-zoom-h={photo.height}
             data-caption={`${label} · ${pretty(photo.date)}`}
@@ -34,7 +34,7 @@ const pretty = (iso: string) =>
             aria-label={`Open photo from ${pretty(photo.date)}`}
           >
             <img
-              src={`/photos/${photo.month}/${photo.id}-t.webp`}
+              src={thumbnail(photo)}
               alt={`Run Baby Run, ${pretty(photo.date)}`}
               width="400"
               height="400"

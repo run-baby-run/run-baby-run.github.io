@@ -7,7 +7,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import PhotoWall from '../../components/PhotoWall.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Pagination from '../../components/Pagination.astro';
-import { photos } from '../../data/library';
+import { photos } from '../../data/gallery';
 
 // getStaticPaths is hoisted out of the component scope, so it cannot close over
 // anything declared here — the page size is inlined deliberately. Newest first,
@@ -16,7 +16,7 @@ import { photos } from '../../data/library';
 // to. Paginating by week instead would make the page lengths wildly uneven,
 // since a race weekend can carry eighty photographs and a quiet week four.
 export const getStaticPaths = (({ paginate }) => {
-  const newest = [...photos].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const newest = [...photos].sort((a, b) => b.date.localeCompare(a.date));
   return paginate(newest, { pageSize: 60 });
 }) satisfies GetStaticPaths;
 

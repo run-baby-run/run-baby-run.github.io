@@ -2,6 +2,7 @@
 import Admin from '../../../layouts/Admin.astro';
 import { collections, collectionByName } from '../../../admin/collections';
 import { listItems } from '../../../lib/server/db';
+import { thumbnail } from '../../../data/photoSelection';
 import { photos } from '../../../data/library';
 
 export const prerender = false;
@@ -34,6 +35,9 @@ const reorderable = collection.order === 'position' && collection.name !== 'post
     <a class="btn primary" href={`/admin/${collection.name}/new`}>+ New {collection.singular}</a>
   </div>
 
+  {collection.name === 'gallery' && <p class="muted">
+    This list shows sets added through the dashboard. <a href="/gallery" target="_blank" rel="noopener">View the full gallery ↗</a>
+  </p>}
   <div class="tools">
     <input type="search" placeholder={`Search ${items.length} ${collection.label.toLowerCase()}…`} data-search />
     {reorderable && <button class="btn small primary" data-save-order hidden>Save new order</button>}
@@ -44,7 +48,7 @@ const reorderable = collection.order === 'position' && collection.name !== 'post
       items.map((item) => {
         const title = collection.title(item.data) || '(untitled)';
         const sub = collection.subtitle?.(item.data);
-        const thumb = item.data.photoUrl ?? libraryThumb(collection.thumbPhotoId?.(item.data));
+        const thumb = item.data.pictures?.length ? thumbnail(item.data.pictures[0]) : item.data.photoUrl ?? libraryThumb(collection.thumbPhotoId?.(item.data));
         const portraitName = collection.name === 'stats' ? item.data.member : item.data.name;
         return (
           <li data-id={item.id} data-text={`${title} ${sub ?? ''}`.toLowerCase()}>
@@ -77,7 +81,7 @@ const reorderable = collection.order === 'position' && collection.name !== 'post
       })
     }
   </ol>
-  {items.length === 0 && <p class="muted">Nothing here yet.</p>}
+  {items.length === 0 && <p class="muted">{collection.name === 'gallery' ? 'Choose “New photo set” to upload your first photos.' : 'Nothing here yet.'}</p>}
 </Admin>
 
 <script>

@@ -23,6 +23,7 @@ export type Field =
       suggest?: string[] | 'names' | 'raceSlugs';
     }
   | { key: string; label: string; type: 'select'; options: string[]; required?: boolean; help?: string }
+  | { key: string; label: string; type: 'pictures'; required?: boolean; help?: string }
   | { key: string; label: string; type: 'tags'; help?: string; placeholder?: string }
   | { key: string; label: string; type: 'object'; fields: Field[]; help?: string }
   | { key: string; label: string; type: 'list'; fields: Field[]; help?: string; itemLabel: string }
@@ -179,6 +180,20 @@ export const collections: Collection[] = [
     thumbPhotoId: (d) => d.photoIds?.[0] ?? (d.photos ? `${d.date}-01` : undefined),
   },
   {
+    name: 'gallery',
+    label: 'Gallery',
+    singular: 'photo set',
+    description: 'Upload photos together by date or add photos from the diary. Saved sets appear in the public gallery.',
+    file: 'gallery',
+    order: 'date',
+    fields: [
+      { key: 'date', label: 'Date taken', type: 'date', required: true },
+      { key: 'pictures', label: 'Photos', type: 'pictures', required: true },
+    ],
+    title: d => d.date,
+    subtitle: d => d.pictures?.length === 1 ? '1 photo' : `${d.pictures?.length} photos`,
+  },
+  {
     name: 'diary',
     label: 'Diary',
     singular: 'diary entry',
@@ -186,7 +201,7 @@ export const collections: Collection[] = [
     file: 'diary',
     order: 'date',
     fields: [
-      { key: 'date', label: 'Date', type: 'date', required: true, help: 'The day it happened. Photos are matched by this date.' },
+      { key: 'date', label: 'Date', type: 'date', required: true, help: 'The day it happened.' },
       { key: 'kind', label: 'Kind', type: 'select', options: ['run', 'milestone', 'race', 'pr', 'quote', 'place'], required: true },
       { key: 'title', label: 'Title', type: 'text', required: true },
       { key: 'story', label: 'Story', type: 'textarea', help: 'Two or three sentences. Shorter is better. We, us, one of us.' },
@@ -209,8 +224,7 @@ export const collections: Collection[] = [
         ],
       },
       { key: 'race', label: 'Race', type: 'text', suggest: 'raceSlugs', help: 'The race’s slug, when the day was a race.' },
-      { key: 'photos', label: 'Photos from that day', type: 'number' },
-      { key: 'photosAfter', label: 'Only photos sent after', type: 'time' },
+      { key: 'pictures', label: 'Photos', type: 'pictures', help: 'These photos appear in the diary. You can also add them to the gallery from Gallery → New photo set.' },
     ],
     title: (d) => d.title,
     subtitle: (d) => `${d.date} · ${d.kind}`,
@@ -319,6 +333,27 @@ export function clean(fields: Field[], input: Record<string, any>, path = ''): {
         else {
           v = Number(raw);
           if (!Number.isFinite(v)) errors.push(`${where} must be a number`);
+        }
+        break;
+      }
+      case 'pictures': {
+        if (!Array.isArray(raw) || !raw.length) break;
+        const seen = new Set<string>();
+        v = [];
+        for (const p of raw) {
+          if (!p || typeof p.id !== 'string' || seen.has(p.id)) {
+            errors.push('Invalid or duplicate photo.');
+            continue;
+          }
+          seen.add(p.id);
+          if (!field.required && /^\d{4}-\d{2}-\d{2}-\d+$/.test(p.id) && !p.url) {
+            v.push({ id: p.id });
+          } else if (/^[a-f0-9-]{36}$/.test(p.id) && typeof p.url === 'string'
+            && /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/photos\/[a-f0-9-]{36}\.jpg$/.test(p.url)
+            && p.url.endsWith('/' + p.id + '.jpg')
+            && [p.width, p.height].every(n => Number.isInteger(n) && n > 0 && n <= 2048)) {
+            v.push({ id: p.id, url: p.url, width: p.width, height: p.height });
+          } else errors.push('Invalid photo. Please choose it again.');
         }
         break;
       }

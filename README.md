@@ -27,6 +27,13 @@ Use the admin dashboard: **runbabyrun.fun/admin**, one shared password
 leaders, Strava stats and bests, races, the diary, the blog, hidden photos and
 the site settings (tagline, links, weekly runs, club size).
 
+Use **Gallery → New photo set** to upload several photos under one date.
+Diary entries accept uploads and selections from the archive or saved uploads.
+Choose thumbnails to toggle them, then use the arrows to arrange them.
+Saving a diary photo publishes it on the diary page. To include it in the gallery,
+choose it from **Choose from diary uploads** in a gallery set. Removing a photo
+from a set does not erase the file from Blob or remove it from other entries.
+
 Saving anything rebuilds the site through a Vercel deploy hook; it is live about
 a minute later. The sidebar shows whether the live site has caught up.
 
@@ -34,7 +41,7 @@ a minute later. The sidebar shows whether the live site has caught up.
 
 - The public site is still fully static. Before each build,
   `scripts/content/pull.mjs` reads the `content` table in Neon and writes
-  `src/data/content/*.json`, `src/content/posts/*.md`, and downloads any photo
+  `src/data/content/*.json`, `src/content/posts/*.md`, and downloads portrait photos
   uploaded through the admin (stored in Vercel Blob) into `src/assets/`.
   `src/data/*.ts` read those JSON files, so the pages never touch the database.
 - Without `DATABASE_URL` the pull does nothing and the build uses the snapshot
@@ -44,7 +51,7 @@ a minute later. The sidebar shows whether the live site has caught up.
   collection holds, and how it is validated, is in `src/admin/collections.ts`.
 - A Vercel cron (`vercel.json`) rebuilds every Monday so the run dates in the
   home page's structured data never go stale.
-- The photo library (`library.ts`) and COROS plans (`plans.ts`) are generated
+- The original photo archive (`library.ts`) and COROS plans (`plans.ts`) are generated
   by scripts and stay in code.
 
 ### Environment variables (Vercel)
