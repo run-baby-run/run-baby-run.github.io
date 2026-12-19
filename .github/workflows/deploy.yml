@@ -1,16 +1,9 @@
-name: Deploy to GitHub Pages
+name: Manual GitHub Pages fallback
 
+# Production builds run on Vercel. Keep the existing static site available
+# while the runbabyrun.fun DNS change propagates.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-  # The home page's structured data carries the next six weeks of run dates,
-  # expanded at build time, because Google's Event parser will not accept a
-  # recurring schedule without a real startDate. Dates baked into a build go
-  # stale, so rebuild every Monday: six weeks of dates rebuilt weekly leaves at
-  # least five weeks in the future at all times. 03:00 UTC is 07:00 in Yerevan.
-  schedule:
-    - cron: '0 3 * * 1'
 
 permissions:
   contents: read
@@ -34,7 +27,8 @@ jobs:
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          # The Vercel adapter writes the static site here instead of dist/.
+          path: ./.vercel/output/static
 
   deploy:
     needs: build

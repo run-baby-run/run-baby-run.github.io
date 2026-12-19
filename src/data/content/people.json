@@ -1,0 +1,42 @@
+[
+  {
+    "alt": "Shaghig holding up a marathon finisher medal at the end of a race",
+    "file": "shaghig.jpg",
+    "name": "Shaghig",
+    "role": "Co-founder",
+    "email": "shaghig@runbabyrun.fun",
+    "group": "founder",
+    "strava": "174103082",
+    "surname": "Jouharian"
+  },
+  {
+    "alt": "Asdghig holding up a Yerevan Night Run medal after the race",
+    "file": "asdghig.jpg",
+    "name": "Asdghig",
+    "role": "Co-founder",
+    "email": "asdghig@runbabyrun.fun",
+    "group": "founder",
+    "strava": "161744242",
+    "surname": "Jouharian"
+  },
+  {
+    "alt": "Jebid smiling among other runners after a night race in Yerevan, medal around her neck",
+    "file": "jebid.jpg",
+    "name": "Jebid",
+    "role": "Co-founder",
+    "email": "jebid@runbabyrun.fun",
+    "focus": "54% center",
+    "group": "founder",
+    "strava": "137055671",
+    "surname": "Jouharian"
+  },
+  {
+    "alt": "Arman running down a tree-lined road in a race, bib 1047, bandana and sunglasses on",
+    "file": "arman.jpg",
+    "name": "Arman",
+    "role": "Run leader",
+    "group": "leader",
+    "strava": "1921973238",
+    "surname": "Hovsepyan"
+  }
+]

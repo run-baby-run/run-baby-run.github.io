@@ -1,0 +1,46 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { isSignedIn, passwordMatches, startSession } from '../../lib/server/auth';
+
+export const prerender = false;
+
+// Only same-site paths, so the login page cannot be used to bounce people elsewhere.
+const raw = Astro.url.searchParams.get('next') ?? '/admin';
+const next = raw.startsWith('/admin') ? raw : '/admin';
+
+if (isSignedIn(Astro.cookies)) return Astro.redirect(next);
+
+let error = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (passwordMatches(String(form.get('password') ?? ''))) {
+    startSession(Astro.cookies);
+    return Astro.redirect(next);
+  }
+  // Slow down guessing.
+  await new Promise((r) => setTimeout(r, 1200));
+  error = process.env.ADMIN_PASSWORD ? 'That is not the password.' : 'ADMIN_PASSWORD is not set on the server.';
+  Astro.response.status = 401;
+}
+---
+
+<Admin title="Sign in" bare>
+  <form class="card login" method="post">
+    <img src="/favicon.png" alt="" width="64" height="64" />
+    <h1>Run Baby Run admin</h1>
+    <label>
+      Password
+      <input type="password" name="password" autocomplete="current-password" required autofocus />
+    </label>
+    {error && <p class="error">{error}</p>}
+    <button class="btn primary">Sign in</button>
+  </form>
+</Admin>
+
+<style>
+  .login { max-width: 360px; margin: 12vh auto 0; display: grid; gap: 1rem; text-align: center; justify-items: center; }
+  label { display: grid; gap: 0.35rem; width: 100%; text-align: left; font-weight: 700; }
+  input { font: inherit; padding: 0.6rem 0.8rem; border: 2px solid var(--ink); border-radius: 10px; }
+  .error { color: var(--red); margin: 0; }
+  img { border-radius: 50%; border: 2px solid var(--ink); }
+</style>

@@ -1,0 +1,43 @@
+{
+  "runs": [
+    {
+      "day": "Tuesday",
+      "icon": "🌓",
+      "time": "22:00",
+      "blurb": "City lights, cool air, easy pace. The one that ends with everyone talking too long on the corner.",
+      "label": "Night run",
+      "accent": "pink",
+      "minutes": 60
+    },
+    {
+      "day": "Thursday",
+      "icon": "☀️",
+      "time": "07:45",
+      "blurb": "Before work, before excuses. Short, honest, and you get the whole day back afterwards.",
+      "label": "Morning run",
+      "accent": "sage",
+      "minutes": 60
+    },
+    {
+      "day": "Saturday",
+      "icon": "☀️",
+      "time": "06:30",
+      "blurb": "The big one. Distance for whoever wants it, coffee for everyone at the end.",
+      "label": "Long run",
+      "accent": "pink",
+      "minutes": 60
+    }
+  ],
+  "site": {
+    "city": "Yerevan, Armenia",
+    "name": "Run Baby Run",
+    "strava": "https://www.strava.com/clubs/1997257",
+    "tagline": "Just show up, we'll take it from there.",
+    "whatsapp": "https://chat.whatsapp.com/I8efTvyrNSZKm5PxoadkVt",
+    "instagram": "https://www.instagram.com/run.baby.run.club/",
+    "instagramHandle": "@run.baby.run.club",
+    "stravaLeaderboard": "https://www.strava.com/clubs/1997257/leaderboard"
+  },
+  "clubMembers": 350,
+  "statsCaptured": "8 September 2026"
+}

@@ -1,0 +1,127 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { collections, collectionByName } from '../../admin/collections';
+import { counts, editsSince } from '../../lib/server/db';
+import { recentPublishes } from '../../lib/server/publish';
+
+export const prerender = false;
+
+const [n, edits, publishes] = await Promise.all([counts(), editsSince(null, 15), recentPublishes(6)]);
+const when = (iso: string) =>
+  new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Yerevan' });
+const editTitle = (e: (typeof edits)[number]) => {
+  const c = collectionByName.get(e.collection);
+  try {
+    return c?.title(e.data) || e.id;
+  } catch {
+    return e.id;
+  }
+};
+---
+
+<Admin title="Dashboard" current="home">
+  <div class="head">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="muted">
+        Everything on runbabyrun.fun that changes by hand. Saving anything rebuilds the site; it is live about a
+        minute later.
+      </p>
+    </div>
+    <button class="btn" data-publish>↻ Rebuild site now</button>
+  </div>
+
+  <section class="grid">
+    {
+      collections.map((c) => (
+        <a class="card tile" href={`/admin/${c.name}`}>
+          <strong>{n[c.name] ?? 0}</strong>
+          <span>{c.label}</span>
+          <small class="muted">{c.description}</small>
+        </a>
+      ))
+    }
+    <a class="card tile" href="/admin/settings">
+      <strong>⚙</strong>
+      <span>Settings</span>
+      <small class="muted">Tagline, links, weekly runs, club size.</small>
+    </a>
+  </section>
+
+  <section class="quick">
+    <a class="btn primary" href="/admin/diary/new">+ Diary entry</a>
+    <a class="btn" href="/admin/members/new">+ Member</a>
+    <a class="btn" href="/admin/races/new">+ Race</a>
+    <a class="btn" href="/admin/stats">Update stats</a>
+    <a class="btn" href="/admin/posts/new">+ Blog post</a>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <h2>Recent edits</h2>
+      {edits.length === 0 && <p class="muted">Nothing yet.</p>}
+      <ul class="list">
+        {
+          edits.map((e) => (
+            <li>
+              {e.deleted ? (
+                <span><s>{editTitle(e)}</s> <em class="muted">deleted</em></span>
+              ) : (
+                <a href={e.collection === 'settings' ? '/admin/settings' : `/admin/${e.collection}/${e.id}`}>{editTitle(e)}</a>
+              )}
+              <small class="muted">
+                {collectionByName.get(e.collection)?.label} · {when(e.at)}
+              </small>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Rebuilds</h2>
+      {publishes.length === 0 && <p class="muted">None yet.</p>}
+      <ul class="list">
+        {
+          publishes.map((p) => (
+            <li>
+              <span>{p.ok ? '✓' : '✗'} {p.reason}</span>
+              <small class="muted">
+                {when(p.at)}
+                {!p.ok && ` · ${p.detail}`}
+              </small>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Admin>
+
+<script>
+  import { api, toast } from '../../admin/client';
+  document.querySelector<HTMLButtonElement>('[data-publish]')?.addEventListener('click', async (e) => {
+    const button = e.currentTarget as HTMLButtonElement;
+    button.disabled = true;
+    try {
+      const res = await api('/api/admin/publish', { method: 'POST' });
+      toast(res.detail, res.ok ? 'ok' : 'error');
+      if (res.ok) setTimeout(() => location.reload(), 1200);
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .tile { display: grid; gap: 0.15rem; text-decoration: none; transition: transform 0.1s; }
+  .tile:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .tile strong { font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+  .tile span { font-weight: 700; }
+  .tile small { font-size: 0.8rem; line-height: 1.35; }
+  .quick { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .list li { display: grid; }
+  .list small { font-size: 0.8rem; }
+</style>

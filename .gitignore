@@ -34,3 +34,6 @@ diary/
 /collected.json
 /akshy.jpeg
 /armaghan.png
+src/data/content/_meta.json
+.vercel
+.env*

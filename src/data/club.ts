@@ -14,7 +14,9 @@
  *
  * Read on 11 September 2026. Update it by looking.
  */
-export const members = 350;
+import settings from './content/settings.json';
+
+export const members: number = settings.clubMembers;
 
 /** For scale. The club's summed distance is most of the way around one. */
 export const EARTH_CIRCUMFERENCE_KM = 40_075;

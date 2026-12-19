@@ -1,44 +1,31 @@
-export const site = {
-  name: 'Run Baby Run',
-  tagline: "Just show up, we'll take it from there.",
-  city: 'Yerevan, Armenia',
-  instagram: 'https://www.instagram.com/run.baby.run.club/',
-  instagramHandle: '@run.baby.run.club',
-  whatsapp: 'https://chat.whatsapp.com/I8efTvyrNSZKm5PxoadkVt',
-  strava: 'https://www.strava.com/clubs/1997257',
-  stravaLeaderboard: 'https://www.strava.com/clubs/1997257/leaderboard',
-};
+import settings from './content/settings.json';
+import people from './content/people.json';
 
-export const runs = [
-  {
-    day: 'Tuesday',
-    time: '22:00',
-    /** Minutes. Read by StructuredData.astro to give each run an end time. */
-    minutes: 60,
-    icon: '🌓',
-    label: 'Night run',
-    blurb: 'City lights, cool air, easy pace. The one that ends with everyone talking too long on the corner.',
-    accent: 'pink',
-  },
-  {
-    day: 'Thursday',
-    time: '07:45',
-    minutes: 60,
-    icon: '☀️',
-    label: 'Morning run',
-    blurb: 'Before work, before excuses. Short, honest, and you get the whole day back afterwards.',
-    accent: 'sage',
-  },
-  {
-    day: 'Saturday',
-    time: '06:30',
-    minutes: 60,
-    icon: '☀️',
-    label: 'Long run',
-    blurb: 'The big one. Distance for whoever wants it, coffee for everyone at the end.',
-    accent: 'pink',
-  },
-] as const;
+// Edited in the admin dashboard (/admin) and pulled from the database into
+// src/data/content/ before each build; see scripts/content/pull.mjs.
+export const site: {
+  name: string;
+  tagline: string;
+  city: string;
+  instagram: string;
+  instagramHandle: string;
+  whatsapp: string;
+  strava: string;
+  stravaLeaderboard: string;
+} = settings.site;
+
+export interface Run {
+  day: string;
+  time: string;
+  /** Minutes. Read by StructuredData.astro to give each run an end time. */
+  minutes: number;
+  icon: string;
+  label: string;
+  blurb: string;
+  accent: 'pink' | 'sage';
+}
+
+export const runs = settings.runs as Run[];
 
 export interface Person {
   name: string;
@@ -59,45 +46,10 @@ export interface Person {
   email?: string;
 }
 
-export const founders: Person[] = [
-  {
-    name: 'Shaghig',
-    surname: 'Jouharian',
-    role: 'Co-founder',
-    file: 'shaghig.jpg',
-    strava: '174103082',
-    email: 'shaghig@runbabyrun.fun',
-    alt: 'Shaghig holding up a marathon finisher medal at the end of a race',
-  },
-  {
-    name: 'Asdghig',
-    surname: 'Jouharian',
-    role: 'Co-founder',
-    file: 'asdghig.jpg',
-    strava: '161744242',
-    email: 'asdghig@runbabyrun.fun',
-    alt: 'Asdghig holding up a Yerevan Night Run medal after the race',
-  },
-  {
-    name: 'Jebid',
-    surname: 'Jouharian',
-    role: 'Co-founder',
-    file: 'jebid.jpg',
-    strava: '137055671',
-    email: 'jebid@runbabyrun.fun',
-    alt: 'Jebid smiling among other runners after a night race in Yerevan, medal around her neck',
-    // Landscape source: the 3:4 crop needs nudging right to keep her centred.
-    focus: '54% center',
-  },
-];
+type StoredPerson = Person & { group: 'founder' | 'leader'; photoUrl?: string };
 
-export const leaders: Person[] = [
-  {
-    name: 'Arman',
-    surname: 'Hovsepyan',
-    role: 'Run leader',
-    file: 'arman.jpg',
-    strava: '1921973238',
-    alt: 'Arman running down a tree-lined road in a race, bib 1047, bandana and sunglasses on',
-  },
-];
+const strip = ({ group: _g, photoUrl: _p, ...person }: StoredPerson): Person => person;
+
+export const founders: Person[] = (people as StoredPerson[]).filter((p) => p.group === 'founder').map(strip);
+
+export const leaders: Person[] = (people as StoredPerson[]).filter((p) => p.group === 'leader').map(strip);

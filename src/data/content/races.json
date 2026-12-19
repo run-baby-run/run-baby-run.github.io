@@ -1,0 +1,124 @@
+[
+  {
+    "date": "2026-03-29",
+    "name": "Gorge Run",
+    "note": "Founders Running Club. A kids’ race first, then the 5K, then the awards. The club’s first race together, seven weeks in.",
+    "slug": "gorge-run",
+    "where": "Hrazdan Gorge, Yerevan",
+    "photos": 6,
+    "distances": [
+      "1 km",
+      "5 km"
+    ]
+  },
+  {
+    "date": "2026-03-29",
+    "name": "A race in India",
+    "note": "Subhav and Jebid, on the other side of the world on the same weekend, sending the medal photo back to the group.",
+    "slug": "india",
+    "where": "India",
+    "distances": [
+      "—"
+    ]
+  },
+  {
+    "date": "2026-05-10",
+    "name": "Yerevan Spring Run",
+    "note": "Sold out before some of us got to the form. Ten in the morning, and then Wings for Life the same afternoon.",
+    "slug": "spring-run",
+    "where": "Yerevan",
+    "photoIds": [
+      "2026-05-10-01",
+      "2026-05-10-02",
+      "2026-05-10-03",
+      "2026-05-10-04",
+      "2026-05-10-06",
+      "2026-05-10-07",
+      "2026-05-10-08",
+      "2026-05-10-17"
+    ],
+    "distances": [
+      "5 km",
+      "10 km",
+      "21.1 km"
+    ]
+  },
+  {
+    "date": "2026-05-10",
+    "name": "Wings for Life World Run",
+    "note": "Three in the afternoon, caps and medals, and the second race of the same day for anyone who had signed up twice.",
+    "slug": "wings-for-life",
+    "where": "Yerevan",
+    "photoIds": [
+      "2026-05-10-11",
+      "2026-05-10-13",
+      "2026-05-10-14",
+      "2026-05-10-20",
+      "2026-05-10-26",
+      "2026-05-10-29",
+      "2026-05-10-33"
+    ],
+    "distances": [
+      "until the car catches you"
+    ]
+  },
+  {
+    "date": "2026-05-23",
+    "name": "One Run",
+    "note": "The PR race. “A lot of you did their PR today.”",
+    "slug": "one-run",
+    "where": "Yerevan",
+    "photos": 8,
+    "distances": [
+      "5 km",
+      "10 km"
+    ]
+  },
+  {
+    "date": "2026-06-14",
+    "name": "Tricolor Beat Run",
+    "note": "An evening fun run, 19:30 start, no finisher medal and nobody minded. Newcomers were told they would recognise us afterwards, which turned out to be true.",
+    "slug": "beat-run",
+    "where": "Shahumyan Square, Yerevan",
+    "photos": 8,
+    "distances": [
+      "5 km"
+    ],
+    "photosAfter": "18:00"
+  },
+  {
+    "date": "2026-07-04",
+    "name": "Tricolor Night Race",
+    "note": "Half past nine at night, through the middle of the city, for the Day of State Symbols. Bibs the day before, T-shirts on site, congratulations until about one in the morning.",
+    "slug": "night-race",
+    "where": "Republic Square, Yerevan",
+    "photos": 6,
+    "distances": [
+      "5 km",
+      "10 km"
+    ]
+  },
+  {
+    "date": "2026-08-01",
+    "name": "HamaliRun × Run Baby Run",
+    "note": "The first race with the club’s name on it rather than only its runners in it. Small finisher medals, water and snacks, and a start you could roll straight into from the 8:00 breakfast run.",
+    "slug": "yerevan-run",
+    "where": "Hrazdan Gorge, Yerevan",
+    "photos": 10,
+    "distances": [
+      "5 km"
+    ]
+  },
+  {
+    "date": "2026-08-23",
+    "name": "Vanadzor Half Marathon",
+    "note": "Out of the city for once, with a discount code that was just our name in capitals. Some of us took the 10K and some the half; one of us finished 34th of 106 and took twenty minutes off his own best. Six medals in the photo, held up together.",
+    "slug": "vanadzor-half",
+    "where": "Vanadzor",
+    "photos": 4,
+    "distances": [
+      "10 km",
+      "21.1 km"
+    ]
+  }
+]

@@ -1,0 +1,148 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { collections, collectionByName } from '../../../admin/collections';
+import { listItems } from '../../../lib/server/db';
+import { photos } from '../../../data/library';
+
+export const prerender = false;
+
+const collection = collectionByName.get(Astro.params.collection!);
+if (!collection || collection.name === 'settings') return new Response('Not found', { status: 404 });
+
+let items = await listItems(collection.name);
+if (collection.order === 'date') items = [...items].sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
+
+// Thumbnails from the photo library. A guessed id (the day's first photo)
+// may not exist, so fall back to whatever that day's first photo really is.
+const inLibrary = new Set(photos.map((p) => p.id));
+const firstOfDay = new Map<string, string>();
+for (const p of photos) if (!firstOfDay.has(p.date)) firstOfDay.set(p.date, p.id);
+const libraryThumb = (guess?: string) => {
+  const id = guess && (inLibrary.has(guess) ? guess : firstOfDay.get(guess.slice(0, 10)));
+  return id ? `/photos/${id.slice(0, 7)}/${id}-t.webp` : undefined;
+};
+const hasPortraits = collection.name === 'members' || collection.name === 'people' || collection.name === 'stats';
+const reorderable = collection.order === 'position' && collection.name !== 'posts';
+---
+
+<Admin title={collection.label} current={collection.name}>
+  <div class="head">
+    <div>
+      <h1>{collection.label}</h1>
+      <p class="muted">{collection.description}</p>
+    </div>
+    <a class="btn primary" href={`/admin/${collection.name}/new`}>+ New {collection.singular}</a>
+  </div>
+
+  <div class="tools">
+    <input type="search" placeholder={`Search ${items.length} ${collection.label.toLowerCase()}…`} data-search />
+    {reorderable && <button class="btn small primary" data-save-order hidden>Save new order</button>}
+  </div>
+
+  <ol class="items" data-collection={collection.name}>
+    {
+      items.map((item) => {
+        const title = collection.title(item.data) || '(untitled)';
+        const sub = collection.subtitle?.(item.data);
+        const thumb = item.data.photoUrl ?? libraryThumb(collection.thumbPhotoId?.(item.data));
+        const portraitName = collection.name === 'stats' ? item.data.member : item.data.name;
+        return (
+          <li data-id={item.id} data-text={`${title} ${sub ?? ''}`.toLowerCase()}>
+            {hasPortraits || thumb ? (
+              <img
+                class="thumb"
+                src={thumb ?? ''}
+                data-portrait={!thumb && hasPortraits ? portraitName : undefined}
+                data-folder={collection.name === 'people' ? 'founders' : 'members'}
+                alt=""
+                loading="lazy"
+                width="48"
+                height="48"
+              />
+            ) : (
+              <span class="thumb blank" />
+            )}
+            <a class="main" href={`/admin/${collection.name}/${item.id}`}>
+              <strong>{title}</strong>
+              {sub && <small class="muted">{sub}</small>}
+            </a>
+            {reorderable && (
+              <span class="move">
+                <button class="btn small" data-up aria-label={`Move ${title} up`}>↑</button>
+                <button class="btn small" data-down aria-label={`Move ${title} down`}>↓</button>
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+  {items.length === 0 && <p class="muted">Nothing here yet.</p>}
+</Admin>
+
+<script>
+  import { api, toast } from '../../../admin/client';
+
+  const list = document.querySelector<HTMLOListElement>('.items')!;
+  const search = document.querySelector<HTMLInputElement>('[data-search]')!;
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    for (const li of list.querySelectorAll<HTMLLIElement>('li')) li.hidden = !!q && !li.dataset.text!.includes(q);
+  });
+
+  // Portraits for people whose photo is still the one in the repo: the build
+  // publishes a map of name -> optimised thumbnail at /admin-photos.json.
+  const needing = list.querySelectorAll<HTMLImageElement>('img[data-portrait]');
+  if (needing.length) {
+    fetch('/admin-photos.json')
+      .then((r) => r.json())
+      .then((map: Record<string, Record<string, string>>) => {
+        for (const img of needing) {
+          const src = map[img.dataset.folder!]?.[img.dataset.portrait!] ?? map.founders?.[img.dataset.portrait!];
+          if (src) img.src = src;
+          else img.classList.add('blank');
+        }
+      })
+      .catch(() => {});
+  }
+  for (const img of list.querySelectorAll<HTMLImageElement>('img.thumb')) {
+    img.addEventListener('error', () => img.classList.add('blank'));
+    if (!img.getAttribute('src') && !img.dataset.portrait) img.classList.add('blank');
+  }
+
+  // Reordering: move locally, then save once (one rebuild, not one per click).
+  const save = document.querySelector<HTMLButtonElement>('[data-save-order]');
+  list.addEventListener('click', (e) => {
+    const button = (e.target as HTMLElement).closest('button');
+    if (!button) return;
+    const li = button.closest('li')!;
+    if (button.hasAttribute('data-up') && li.previousElementSibling) li.previousElementSibling.before(li);
+    if (button.hasAttribute('data-down') && li.nextElementSibling) li.nextElementSibling.after(li);
+    button.focus();
+    if (save) save.hidden = false;
+  });
+  save?.addEventListener('click', async () => {
+    save.disabled = true;
+    try {
+      const ids = [...list.querySelectorAll<HTMLLIElement>('li')].map((li) => li.dataset.id!);
+      const res = await api('/api/admin/reorder', { method: 'POST', json: { collection: list.dataset.collection, ids } });
+      toast(`Order saved. ${res.publish.detail}`);
+      save.hidden = true;
+    } finally {
+      save.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .tools { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+  input[type='search'] { flex: 1; max-width: 420px; font: inherit; padding: 0.55rem 0.9rem; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+  .items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .items li { display: flex; align-items: center; gap: 0.9rem; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 0.5rem 0.75rem; }
+  .items li:hover { background: var(--cream-deep); }
+  .thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 2px solid var(--ink); flex: none; background: var(--sage); }
+  .thumb.blank { background: var(--cream-deep); color: transparent; }
+  .main { flex: 1; display: grid; text-decoration: none; min-width: 0; }
+  .main strong, .main small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .move { display: flex; gap: 0.35rem; }
+</style>

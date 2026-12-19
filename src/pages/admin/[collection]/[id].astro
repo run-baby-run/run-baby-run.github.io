@@ -1,0 +1,36 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import Editor from '../../../admin/Editor.astro';
+import { collectionByName } from '../../../admin/collections';
+import { getItem } from '../../../lib/server/db';
+
+export const prerender = false;
+
+const collection = collectionByName.get(Astro.params.collection!);
+if (!collection || collection.name === 'settings') return new Response('Not found', { status: 404 });
+
+const isNew = Astro.params.id === 'new';
+const item = isNew ? undefined : await getItem(collection.name, Astro.params.id!);
+if (!isNew && !item) return new Response('Not found', { status: 404 });
+
+// Sensible starting values for a new item.
+const today = new Date().toISOString().slice(0, 10);
+const blank: Record<string, Record<string, any>> = {
+  diary: { date: today, kind: 'run' },
+  races: { date: today },
+  posts: { updated: today },
+  people: { group: 'leader', role: 'Run leader' },
+};
+const data = item?.data ?? blank[collection.name] ?? {};
+const title = isNew ? `New ${collection.singular}` : collection.title(data) || collection.singular;
+---
+
+<Admin title={title} current={collection.name}>
+  <div class="head">
+    <div>
+      <p class="muted"><a href={`/admin/${collection.name}`}>{collection.label}</a> /</p>
+      <h1>{title}</h1>
+    </div>
+  </div>
+  <Editor collection={collection} id={isNew ? null : item!.id} data={data} updatedAt={item?.updated_at} />
+</Admin>

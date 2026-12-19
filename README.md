@@ -1,16 +1,17 @@
 # Run Baby Run Club
 
 Website for [Run Baby Run](https://www.instagram.com/run.baby.run.club/), a free running
-club in Yerevan, Armenia. Built with [Astro](https://astro.build) and deployed to
-GitHub Pages, served at <https://runbabyrun.fun>.
+club in Yerevan, Armenia. Built with [Astro](https://astro.build), hosted on
+[Vercel](https://vercel.com), with its content in a [Neon](https://neon.tech) Postgres
+database edited through an admin dashboard at **/admin**. Served at <https://runbabyrun.fun>.
 
 ## Local development
 
 ```sh
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # static output in dist/
-npm run preview
+npm run build    # Vercel output in .vercel/output/
+vercel dev       # local Vercel environment
 ```
 
 ## Checking phone layouts
@@ -21,31 +22,53 @@ with `isMobile: true`) when checking anything below that width.
 
 ## Editing content
 
-Almost everything lives in **`src/data/site.ts`** — the tagline, links, the three weekly
-runs and the founders' names. Change it there rather than in the components.
+Use the admin dashboard: **runbabyrun.fun/admin**, one shared password
+(`ADMIN_PASSWORD` on Vercel). It edits members and their photos, founders and
+leaders, Strava stats and bests, races, the diary, the blog, hidden photos and
+the site settings (tagline, links, weekly runs, club size).
 
-Images are in `public/images/`:
+Saving anything rebuilds the site through a Vercel deploy hook; it is live about
+a minute later. The sidebar shows whether the live site has caught up.
 
-| File | Used for |
+### How it fits together
+
+- The public site is still fully static. Before each build,
+  `scripts/content/pull.mjs` reads the `content` table in Neon and writes
+  `src/data/content/*.json`, `src/content/posts/*.md`, and downloads any photo
+  uploaded through the admin (stored in Vercel Blob) into `src/assets/`.
+  `src/data/*.ts` read those JSON files, so the pages never touch the database.
+- Without `DATABASE_URL` the pull does nothing and the build uses the snapshot
+  committed in `src/data/content/` — so `npm run dev` works offline. Refresh
+  the snapshot with `vercel env pull && npm run content:pull`, then commit.
+- Only `/admin` and `/api/*` run on demand (serverless functions). What each
+  collection holds, and how it is validated, is in `src/admin/collections.ts`.
+- A Vercel cron (`vercel.json`) rebuilds every Monday so the run dates in the
+  home page's structured data never go stale.
+- The photo library (`library.ts`) and COROS plans (`plans.ts`) are generated
+  by scripts and stay in code.
+
+### Environment variables (Vercel)
+
+| Variable | What |
 | --- | --- |
-| `logo.jpg` | Logotype in the nav, hero and social preview |
-| `founders-1.jpg`, `founders-2.jpg` | Founders section |
+| `DATABASE_URL` | Neon, set by the Neon integration |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob store for uploaded photos |
+| `ADMIN_PASSWORD` | The admin password. Change it with `vercel env` and redeploy |
+| `SESSION_SECRET` | Signs admin sessions; changing it signs everyone out |
+| `VERCEL_DEPLOY_HOOK_URL` | Deploy hook the admin calls after a save |
+| `CRON_SECRET` | Lets the weekly cron call `/api/cron/rebuild` |
+
+Images not managed in the admin are in `public/images/` (`logo.jpg`, and the
+founders' photos under `src/assets/founders/` until replaced by an upload).
 
 ## Deploying
 
-Push to `main`. The workflow in `.github/workflows/deploy.yml` builds the site and
-publishes it to GitHub Pages.
-
-One-time setup on the repo: **Settings → Pages → Build and deployment → Source:
-GitHub Actions**.
+Pushing to `main` deploys on Vercel. `db/schema.sql` is the database schema;
+`npm run content:seed` loads the committed snapshot into an empty database.
 
 ### Custom domain
 
-The site is served from **runbabyrun.fun**. The domain lives in `public/CNAME`, which
-Astro copies into `dist/` on every build — GitHub Pages needs that file present or it
-drops the custom domain. If the domain ever changes, update `public/CNAME` and `site`
-in `astro.config.mjs` together.
-
-DNS (at the registrar) should point the apex at all four GitHub Pages addresses:
-`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, with
-`www` as a CNAME to `run-baby-run.github.io.`
+Cloudflare manages DNS. Both `@` and `www` should point to the DNS-only
+CNAME target shown by `vercel domains verify runbabyrun.fun`. Keep unrelated
+records intact. Check HTTPS on both hosts and the redirect from `/admin` to
+the sign-in page before retiring the GitHub Pages fallback.

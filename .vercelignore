@@ -1,0 +1,13 @@
+# Allowlist: upload only what the build needs. The project folder also holds
+# the private WhatsApp export and original photos, which must never leave it.
+/*
+!/src
+!/public
+!/scripts
+!/db
+!/package.json
+!/package-lock.json
+!/astro.config.mjs
+!/vercel.json
+!/tsconfig.json
+src/data/content/_meta.json

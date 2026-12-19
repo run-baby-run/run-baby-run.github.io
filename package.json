@@ -5,12 +5,17 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/content/pull.mjs && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "content:pull": "node --env-file=.env.local scripts/content/pull.mjs",
+    "content:seed": "node --env-file=.env.local scripts/content/seed.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vercel": "^12.0.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
     "astro": "^7.3.1"
   },
   "devDependencies": {

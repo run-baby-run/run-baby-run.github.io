@@ -1,0 +1,2806 @@
+[
+  {
+    "bests": [
+      {
+        "time": "45s",
+        "label": "400m"
+      },
+      {
+        "time": "1:52",
+        "label": "½ mile"
+      },
+      {
+        "time": "2:22",
+        "label": "1K"
+      },
+      {
+        "time": "6:13",
+        "label": "1 mile"
+      },
+      {
+        "time": "15:37",
+        "label": "2 mile"
+      },
+      {
+        "time": "24:11",
+        "label": "5K"
+      },
+      {
+        "time": "49:27",
+        "label": "10K"
+      },
+      {
+        "time": "1:19:23",
+        "label": "15K"
+      },
+      {
+        "time": "1:26:13",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:52:06",
+        "label": "20K"
+      },
+      {
+        "time": "1:58:32",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "3:17:10",
+        "label": "30K"
+      },
+      {
+        "time": "4:59:34",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Pouria",
+    "recent": {
+      "timePerWeek": "1h 26m",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 13.7,
+      "elevationPerWeekM": 85
+    },
+    "allTime": {
+      "time": "534h 55m",
+      "activities": 753,
+      "distanceKm": 4217.9,
+      "elevationM": 50235
+    },
+    "captured": "19 October 2026",
+    "thisYear": {
+      "time": "81h 12m",
+      "activities": 89,
+      "distanceKm": 688,
+      "elevationM": 6229
+    },
+    "highlight": "Ran his fastest ever 30K (3:17:10)",
+    "stravaName": "Pouria Jahandideh"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:41",
+        "label": "400m"
+      },
+      {
+        "time": "3:16",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:35",
+        "label": "1K"
+      },
+      {
+        "time": "8:32",
+        "label": "1 mile"
+      },
+      {
+        "time": "17:44",
+        "label": "2 mile"
+      },
+      {
+        "time": "28:15",
+        "label": "5K"
+      },
+      {
+        "time": "58:43",
+        "label": "10K"
+      },
+      {
+        "time": "1:30:07",
+        "label": "15K"
+      },
+      {
+        "time": "1:37:30",
+        "label": "10 mile"
+      }
+    ],
+    "member": "Yeva",
+    "recent": {
+      "timePerWeek": "27m 6s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 4,
+      "elevationPerWeekM": 0
+    },
+    "allTime": {
+      "time": "15h 8m",
+      "activities": 16,
+      "distanceKm": 139.1,
+      "elevationM": 957
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "15h 8m",
+      "activities": 16,
+      "distanceKm": 139.1,
+      "elevationM": 957
+    },
+    "highlight": "Local Legend of Keru-Barbyus Backstreets downhill",
+    "stravaName": "Yeva H"
+  },
+  {
+    "bests": [
+      {
+        "time": "2:05",
+        "label": "400m"
+      },
+      {
+        "time": "4:20",
+        "label": "½ mile"
+      },
+      {
+        "time": "6:11",
+        "label": "1K"
+      },
+      {
+        "time": "10:00",
+        "label": "1 mile"
+      },
+      {
+        "time": "20:56",
+        "label": "2 mile"
+      },
+      {
+        "time": "33:50",
+        "label": "5K"
+      },
+      {
+        "time": "1:19:52",
+        "label": "10K"
+      },
+      {
+        "time": "2:08:34",
+        "label": "15K"
+      },
+      {
+        "time": "2:19:13",
+        "label": "10 mile"
+      },
+      {
+        "time": "3:02:10",
+        "label": "20K"
+      },
+      {
+        "time": "3:14:29",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Tagouhi",
+    "recent": {
+      "timePerWeek": "1h 22m",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 8.9,
+      "elevationPerWeekM": 66
+    },
+    "allTime": {
+      "time": "43h 49m",
+      "activities": 62,
+      "distanceKm": 329.6,
+      "elevationM": 3690
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "43h 49m",
+      "activities": 62,
+      "distanceKm": 329.6,
+      "elevationM": 3690
+    },
+    "stravaName": "Tagouhi Manoukian"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:37",
+        "label": "400m"
+      },
+      {
+        "time": "3:56",
+        "label": "½ mile"
+      },
+      {
+        "time": "5:03",
+        "label": "1K"
+      },
+      {
+        "time": "8:48",
+        "label": "1 mile"
+      },
+      {
+        "time": "18:39",
+        "label": "2 mile"
+      },
+      {
+        "time": "31:38",
+        "label": "5K"
+      },
+      {
+        "time": "1:06:40",
+        "label": "10K"
+      },
+      {
+        "time": "1:41:24",
+        "label": "15K"
+      },
+      {
+        "time": "1:48:39",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:17:29",
+        "label": "20K"
+      },
+      {
+        "time": "3:04:08",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Soheil",
+    "recent": {
+      "timePerWeek": "2h 23m",
+      "activitiesPerWeek": 3,
+      "distancePerWeekKm": 19.1,
+      "elevationPerWeekM": 144
+    },
+    "allTime": {
+      "time": "44h 0m",
+      "activities": 62,
+      "distanceKm": 378.2,
+      "elevationM": 2760
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "44h 0m",
+      "activities": 62,
+      "distanceKm": 378.2,
+      "elevationM": 2760
+    },
+    "highlight": "Second-fastest 10K this week (1:11:56)",
+    "stravaName": "Soheil Qorbani"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:05",
+        "label": "400m"
+      },
+      {
+        "time": "2:30",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:55",
+        "label": "1K"
+      },
+      {
+        "time": "8:29",
+        "label": "1 mile"
+      },
+      {
+        "time": "21:00",
+        "label": "2 mile"
+      },
+      {
+        "time": "33:09",
+        "label": "5K"
+      },
+      {
+        "time": "1:09:18",
+        "label": "10K"
+      },
+      {
+        "time": "1:55:34",
+        "label": "15K"
+      },
+      {
+        "time": "2:06:04",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:39:39",
+        "label": "20K"
+      }
+    ],
+    "member": "Sha",
+    "recent": {
+      "timePerWeek": "38m 31s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 4.9,
+      "elevationPerWeekM": 133
+    },
+    "allTime": {
+      "time": "46h 35m",
+      "activities": 49,
+      "distanceKm": 381.2,
+      "elevationM": 6091
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "46h 35m",
+      "activities": 49,
+      "distanceKm": 381.2,
+      "elevationM": 6091
+    },
+    "highlight": "Set a 15K best of 1:59:19",
+    "stravaName": "Sha Melikian"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:11",
+        "label": "400m"
+      },
+      {
+        "time": "2:59",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:13",
+        "label": "1K"
+      },
+      {
+        "time": "8:09",
+        "label": "1 mile"
+      },
+      {
+        "time": "19:39",
+        "label": "2 mile"
+      },
+      {
+        "time": "38:35",
+        "label": "5K"
+      }
+    ],
+    "member": "Sabrina",
+    "recent": {
+      "timePerWeek": "28m 16s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 3.5,
+      "elevationPerWeekM": 38
+    },
+    "allTime": {
+      "time": "8h 10m",
+      "activities": 12,
+      "distanceKm": 64.4,
+      "elevationM": 556
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "8h 10m",
+      "activities": 12,
+      "distanceKm": 64.4,
+      "elevationM": 556
+    },
+    "highlight": "Took six and a half minutes off her 5K (42:01)",
+    "stravaName": "Sabrina Khachikyan"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:19",
+        "label": "400m"
+      },
+      {
+        "time": "3:41",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:41",
+        "label": "1K"
+      },
+      {
+        "time": "7:48",
+        "label": "1 mile"
+      },
+      {
+        "time": "17:02",
+        "label": "2 mile"
+      },
+      {
+        "time": "27:29",
+        "label": "5K"
+      },
+      {
+        "time": "57:32",
+        "label": "10K"
+      },
+      {
+        "time": "1:30:20",
+        "label": "15K"
+      },
+      {
+        "time": "1:37:59",
+        "label": "10 mile"
+      }
+    ],
+    "member": "Narek",
+    "recent": {
+      "timePerWeek": "31m 22s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 5,
+      "elevationPerWeekM": 28
+    },
+    "allTime": {
+      "time": "121h 20m",
+      "activities": 252,
+      "distanceKm": 1134.2,
+      "elevationM": 5109
+    },
+    "captured": "19 October 2026",
+    "thisYear": {
+      "time": "48h 33m",
+      "activities": 67,
+      "distanceKm": 443.4,
+      "elevationM": 3216
+    },
+    "stravaName": "Narek Nazari"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:47",
+        "label": "400m"
+      },
+      {
+        "time": "3:03",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:24",
+        "label": "1K"
+      },
+      {
+        "time": "9:03",
+        "label": "1 mile"
+      },
+      {
+        "time": "22:40",
+        "label": "2 mile"
+      },
+      {
+        "time": "37:07",
+        "label": "5K"
+      },
+      {
+        "time": "1:41:19",
+        "label": "10K"
+      }
+    ],
+    "member": "Moojan",
+    "recent": {
+      "timePerWeek": "1h 22m",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 12,
+      "elevationPerWeekM": 109
+    },
+    "allTime": {
+      "time": "50h 45m",
+      "activities": 76,
+      "distanceKm": 398.3,
+      "elevationM": 4243
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "50h 45m",
+      "activities": 76,
+      "distanceKm": 398.3,
+      "elevationM": 4243
+    },
+    "highlight": "Starting her running era in Yerevan",
+    "stravaName": "Moojan Ebadi"
+  },
+  {
+    "bests": [
+      {
+        "time": "59s",
+        "label": "400m"
+      },
+      {
+        "time": "1:52",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:07",
+        "label": "1K"
+      },
+      {
+        "time": "7:11",
+        "label": "1 mile"
+      },
+      {
+        "time": "17:20",
+        "label": "2 mile"
+      },
+      {
+        "time": "28:35",
+        "label": "5K"
+      },
+      {
+        "time": "1:03:22",
+        "label": "10K"
+      }
+    ],
+    "member": "Mohsen",
+    "recent": {
+      "timePerWeek": "4m 35s",
+      "activitiesPerWeek": 0,
+      "distancePerWeekKm": 0.7,
+      "elevationPerWeekM": 3
+    },
+    "allTime": {
+      "time": "25h 9m",
+      "activities": 40,
+      "distanceKm": 215.3,
+      "elevationM": 2571
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "25h 9m",
+      "activities": 40,
+      "distanceKm": 215.3,
+      "elevationM": 2571
+    },
+    "stravaName": "Mohsen Pakbaz"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:04",
+        "label": "400m"
+      },
+      {
+        "time": "4:17",
+        "label": "½ mile"
+      },
+      {
+        "time": "5:35",
+        "label": "1K"
+      },
+      {
+        "time": "9:58",
+        "label": "1 mile"
+      },
+      {
+        "time": "20:20",
+        "label": "2 mile"
+      },
+      {
+        "time": "32:57",
+        "label": "5K"
+      },
+      {
+        "time": "1:09:52",
+        "label": "10K"
+      },
+      {
+        "time": "2:03:38",
+        "label": "15K"
+      }
+    ],
+    "member": "Michael",
+    "recent": {
+      "timePerWeek": "1h 5m",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 9.2,
+      "elevationPerWeekM": 90
+    },
+    "allTime": {
+      "time": "38h 27m",
+      "activities": 62,
+      "distanceKm": 323.6,
+      "elevationM": 3318
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "33h 59m",
+      "activities": 53,
+      "distanceKm": 285.7,
+      "elevationM": 2812
+    },
+    "highlight": "Fastest 15K two days ago (2:03:38)",
+    "stravaName": "Michael Jalkejian"
+  },
+  {
+    "bests": [
+      {
+        "time": "44s",
+        "label": "400m"
+      },
+      {
+        "time": "1:42",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:29",
+        "label": "1K"
+      },
+      {
+        "time": "4:04",
+        "label": "1 mile"
+      },
+      {
+        "time": "16:45",
+        "label": "2 mile"
+      },
+      {
+        "time": "27:44",
+        "label": "5K"
+      },
+      {
+        "time": "49:37",
+        "label": "10K"
+      },
+      {
+        "time": "1:20:18",
+        "label": "15K"
+      },
+      {
+        "time": "1:30:16",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:01:05",
+        "label": "20K"
+      },
+      {
+        "time": "2:07:10",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Mahty",
+    "recent": {
+      "timePerWeek": "8m 4s",
+      "activitiesPerWeek": 0,
+      "distancePerWeekKm": 1.2,
+      "elevationPerWeekM": 8
+    },
+    "allTime": {
+      "time": "167h 1m",
+      "activities": 357,
+      "distanceKm": 1050,
+      "elevationM": 15340
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "29h 3m",
+      "activities": 43,
+      "distanceKm": 272.5,
+      "elevationM": 2298
+    },
+    "highlight": "Completed the September 5K x Brooks Challenge",
+    "stravaName": "Mahty Garjasi"
+  },
+  {
+    "bests": [
+      {
+        "time": "59s",
+        "label": "400m"
+      },
+      {
+        "time": "3:09",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:04",
+        "label": "1K"
+      },
+      {
+        "time": "7:21",
+        "label": "1 mile"
+      },
+      {
+        "time": "15:09",
+        "label": "2 mile"
+      },
+      {
+        "time": "24:04",
+        "label": "5K"
+      },
+      {
+        "time": "52:02",
+        "label": "10K"
+      },
+      {
+        "time": "1:20:47",
+        "label": "15K"
+      },
+      {
+        "time": "1:26:46",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:50:14",
+        "label": "20K"
+      },
+      {
+        "time": "2:06:22",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "3:10:33",
+        "label": "30K"
+      },
+      {
+        "time": "4:35:01",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Jebid",
+    "recent": {
+      "timePerWeek": "1h 49m",
+      "activitiesPerWeek": 3,
+      "distancePerWeekKm": 18.9,
+      "elevationPerWeekM": 4
+    },
+    "allTime": {
+      "time": "131h 28m",
+      "activities": 170,
+      "distanceKm": 1272.2,
+      "elevationM": 10367
+    },
+    "captured": "19 October 2026",
+    "thisYear": {
+      "time": "99h 51m",
+      "activities": 114,
+      "distanceKm": 955.2,
+      "elevationM": 7581
+    },
+    "stravaName": "Jebid Jouharian"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:25",
+        "label": "400m"
+      },
+      {
+        "time": "2:52",
+        "label": "½ mile"
+      },
+      {
+        "time": "2:36",
+        "label": "1K"
+      },
+      {
+        "time": "6:40",
+        "label": "1 mile"
+      },
+      {
+        "time": "16:56",
+        "label": "2 mile"
+      },
+      {
+        "time": "30:05",
+        "label": "5K"
+      },
+      {
+        "time": "1:06:04",
+        "label": "10K"
+      },
+      {
+        "time": "1:54:44",
+        "label": "15K"
+      },
+      {
+        "time": "2:04:38",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:39:48",
+        "label": "20K"
+      },
+      {
+        "time": "2:48:15",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Inga",
+    "recent": {
+      "timePerWeek": "0h 0m",
+      "activitiesPerWeek": 0,
+      "distancePerWeekKm": 0,
+      "elevationPerWeekM": 0
+    },
+    "allTime": {
+      "time": "17h 33m",
+      "activities": 19,
+      "distanceKm": 150.2,
+      "elevationM": 1270
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "16h 34m",
+      "activities": 18,
+      "distanceKm": 144.1,
+      "elevationM": 1196
+    },
+    "highlight": "Ran her first half marathon in Vanadzor",
+    "stravaName": "Inga Sargsyan"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:07",
+        "label": "400m"
+      },
+      {
+        "time": "2:49",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:30",
+        "label": "1K"
+      },
+      {
+        "time": "5:42",
+        "label": "1 mile"
+      },
+      {
+        "time": "12:08",
+        "label": "2 mile"
+      },
+      {
+        "time": "19:58",
+        "label": "5K"
+      },
+      {
+        "time": "42:51",
+        "label": "10K"
+      },
+      {
+        "time": "1:10:01",
+        "label": "15K"
+      },
+      {
+        "time": "1:15:37",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:34:21",
+        "label": "20K"
+      },
+      {
+        "time": "1:40:31",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "2:41:09",
+        "label": "30K"
+      },
+      {
+        "time": "3:54:15",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Hrag",
+    "recent": {
+      "timePerWeek": "3h 5m",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 31.1,
+      "elevationPerWeekM": 290
+    },
+    "allTime": {
+      "time": "121h 22m",
+      "activities": 117,
+      "distanceKm": 1208.7,
+      "elevationM": 11328
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "70h 12m",
+      "activities": 67,
+      "distanceKm": 710.4,
+      "elevationM": 6711
+    },
+    "stravaName": "Hrag Stanboulian"
+  },
+  {
+    "bests": [
+      {
+        "time": "49s",
+        "label": "400m"
+      },
+      {
+        "time": "2:01",
+        "label": "½ mile"
+      },
+      {
+        "time": "2:23",
+        "label": "1K"
+      },
+      {
+        "time": "5:34",
+        "label": "1 mile"
+      },
+      {
+        "time": "10:26",
+        "label": "2 mile"
+      },
+      {
+        "time": "20:29",
+        "label": "5K"
+      },
+      {
+        "time": "41:57",
+        "label": "10K"
+      },
+      {
+        "time": "1:05:18",
+        "label": "15K"
+      },
+      {
+        "time": "1:10:30",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:28:54",
+        "label": "20K"
+      },
+      {
+        "time": "1:33:48",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "2:26:07",
+        "label": "30K"
+      },
+      {
+        "time": "3:32:12",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Har Hov",
+    "recent": {
+      "timePerWeek": "3h 47m",
+      "activitiesPerWeek": 3,
+      "distancePerWeekKm": 39.6,
+      "elevationPerWeekM": 379
+    },
+    "allTime": {
+      "time": "113h 33m",
+      "activities": 133,
+      "distanceKm": 1239.3,
+      "elevationM": 12113
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "93h 41m",
+      "activities": 103,
+      "distanceKm": 1000.3,
+      "elevationM": 9633
+    },
+    "highlight": "Fastest 30K on a 30km club long run (3:03:24)",
+    "stravaName": "Hov Har"
+  },
+  {
+    "bests": [
+      {
+        "time": "45s",
+        "label": "400m"
+      },
+      {
+        "time": "1:57",
+        "label": "½ mile"
+      },
+      {
+        "time": "2:12",
+        "label": "1K"
+      },
+      {
+        "time": "5:16",
+        "label": "1 mile"
+      },
+      {
+        "time": "13:34",
+        "label": "2 mile"
+      },
+      {
+        "time": "23:00",
+        "label": "5K"
+      },
+      {
+        "time": "47:43",
+        "label": "10K"
+      },
+      {
+        "time": "1:14:25",
+        "label": "15K"
+      },
+      {
+        "time": "1:21:07",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:43:38",
+        "label": "20K"
+      },
+      {
+        "time": "1:50:11",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "2:51:53",
+        "label": "30K"
+      },
+      {
+        "time": "4:06:17",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Hayk",
+    "recent": {
+      "timePerWeek": "2h 40m",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 27,
+      "elevationPerWeekM": 204
+    },
+    "allTime": {
+      "time": "72h 13m",
+      "activities": 71,
+      "distanceKm": 700.4,
+      "elevationM": 5240
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "72h 13m",
+      "activities": 71,
+      "distanceKm": 700.4,
+      "elevationM": 5240
+    },
+    "highlight": "Fastest 30K (3:01:54) on the club long run",
+    "stravaName": "Hayk Hambardzumyan"
+  },
+  {
+    "bests": [
+      {
+        "time": "44s",
+        "label": "400m"
+      },
+      {
+        "time": "2:38",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:51",
+        "label": "1K"
+      },
+      {
+        "time": "7:40",
+        "label": "1 mile"
+      },
+      {
+        "time": "17:21",
+        "label": "2 mile"
+      },
+      {
+        "time": "28:45",
+        "label": "5K"
+      },
+      {
+        "time": "57:40",
+        "label": "10K"
+      },
+      {
+        "time": "1:30:12",
+        "label": "15K"
+      },
+      {
+        "time": "1:37:01",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:02:22",
+        "label": "20K"
+      },
+      {
+        "time": "2:10:43",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Avak",
+    "recent": {
+      "timePerWeek": "1h 34m",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 14.7,
+      "elevationPerWeekM": 115
+    },
+    "allTime": {
+      "time": "34h 18m",
+      "activities": 56,
+      "distanceKm": 308.8,
+      "elevationM": 2531
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "34h 18m",
+      "activities": 56,
+      "distanceKm": 308.8,
+      "elevationM": 2531
+    },
+    "stravaName": "Avak K"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:19",
+        "label": "400m"
+      },
+      {
+        "time": "2:57",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:41",
+        "label": "1K"
+      },
+      {
+        "time": "6:11",
+        "label": "1 mile"
+      },
+      {
+        "time": "9:23",
+        "label": "2 mile"
+      },
+      {
+        "time": "21:13",
+        "label": "5K"
+      },
+      {
+        "time": "56:06",
+        "label": "10K"
+      },
+      {
+        "time": "1:31:22",
+        "label": "15K"
+      },
+      {
+        "time": "1:38:01",
+        "label": "10 mile"
+      }
+    ],
+    "member": "Ashot",
+    "recent": {
+      "timePerWeek": "1h 6m",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 11.3,
+      "elevationPerWeekM": 172
+    },
+    "allTime": {
+      "time": "23h 17m",
+      "activities": 25,
+      "distanceKm": 232,
+      "elevationM": 2486
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "23h 17m",
+      "activities": 25,
+      "distanceKm": 232,
+      "elevationM": 2486
+    },
+    "highlight": "Second-fastest 10K yesterday (56:59)",
+    "stravaName": "Ashot H."
+  },
+  {
+    "bests": [
+      {
+        "time": "58s",
+        "label": "400m"
+      },
+      {
+        "time": "2:58",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:17",
+        "label": "1K"
+      },
+      {
+        "time": "8:35",
+        "label": "1 mile"
+      },
+      {
+        "time": "18:59",
+        "label": "2 mile"
+      },
+      {
+        "time": "30:22",
+        "label": "5K"
+      },
+      {
+        "time": "1:03:56",
+        "label": "10K"
+      },
+      {
+        "time": "1:36:58",
+        "label": "15K"
+      },
+      {
+        "time": "1:44:02",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:09:48",
+        "label": "20K"
+      },
+      {
+        "time": "2:17:16",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Asdghig",
+    "recent": {
+      "timePerWeek": "2h 18m",
+      "activitiesPerWeek": 3,
+      "distancePerWeekKm": 19.8,
+      "elevationPerWeekM": 135
+    },
+    "allTime": {
+      "time": "111h 41m",
+      "activities": 146,
+      "distanceKm": 910.9,
+      "elevationM": 9249
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "92h 59m",
+      "activities": 109,
+      "distanceKm": 759.2,
+      "elevationM": 7536
+    },
+    "highlight": "Fastest 10 miles two days ago (2:06:46)",
+    "stravaName": "Asdghig Jouharian"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:03",
+        "label": "400m"
+      },
+      {
+        "time": "2:12",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:13",
+        "label": "1K"
+      },
+      {
+        "time": "5:59",
+        "label": "1 mile"
+      },
+      {
+        "time": "12:19",
+        "label": "2 mile"
+      },
+      {
+        "time": "19:24",
+        "label": "5K"
+      },
+      {
+        "time": "41:18",
+        "label": "10K"
+      },
+      {
+        "time": "1:08:03",
+        "label": "15K"
+      },
+      {
+        "time": "1:12:53",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:30:44",
+        "label": "20K"
+      },
+      {
+        "time": "1:36:18",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Arman",
+    "recent": {
+      "timePerWeek": "1h 36m",
+      "activitiesPerWeek": 3,
+      "distancePerWeekKm": 17.9,
+      "elevationPerWeekM": 149
+    },
+    "allTime": {
+      "time": "43h 7m",
+      "activities": 39,
+      "distanceKm": 322.8,
+      "elevationM": 2371
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "43h 7m",
+      "activities": 39,
+      "distanceKm": 322.8,
+      "elevationM": 2371
+    },
+    "highlight": "Four personal bests in one morning, including a 41:18 10K",
+    "stravaName": "Arman Hovsepyan"
+  },
+  {
+    "bests": [
+      {
+        "time": "43s",
+        "label": "400m"
+      },
+      {
+        "time": "1:50",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:00",
+        "label": "1K"
+      },
+      {
+        "time": "5:48",
+        "label": "1 mile"
+      },
+      {
+        "time": "11:16",
+        "label": "2 mile"
+      },
+      {
+        "time": "24:33",
+        "label": "5K"
+      },
+      {
+        "time": "53:05",
+        "label": "10K"
+      },
+      {
+        "time": "1:28:19",
+        "label": "15K"
+      },
+      {
+        "time": "1:35:21",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:06:36",
+        "label": "20K"
+      },
+      {
+        "time": "3:12:34",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Aram",
+    "recent": {
+      "timePerWeek": "18m 1s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 2.8,
+      "elevationPerWeekM": 26
+    },
+    "allTime": {
+      "time": "95h 24m",
+      "activities": 123,
+      "distanceKm": 849.7,
+      "elevationM": 10556
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "76h 38m",
+      "activities": 98,
+      "distanceKm": 689.1,
+      "elevationM": 9002
+    },
+    "stravaName": "Aram V"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:21",
+        "label": "400m"
+      },
+      {
+        "time": "2:03",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:13",
+        "label": "1K"
+      },
+      {
+        "time": "6:51",
+        "label": "1 mile"
+      },
+      {
+        "time": "13:52",
+        "label": "2 mile"
+      },
+      {
+        "time": "21:56",
+        "label": "5K"
+      },
+      {
+        "time": "43:59",
+        "label": "10K"
+      },
+      {
+        "time": "1:07:19",
+        "label": "15K"
+      },
+      {
+        "time": "1:12:21",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:30:53",
+        "label": "20K"
+      },
+      {
+        "time": "1:36:03",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "2:27:12",
+        "label": "30K"
+      },
+      {
+        "time": "3:30:06",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Akshy",
+    "recent": {
+      "timePerWeek": "6h 16m",
+      "activitiesPerWeek": 6,
+      "distancePerWeekKm": 63.9,
+      "elevationPerWeekM": 529
+    },
+    "allTime": {
+      "time": "187h 50m",
+      "activities": 192,
+      "distanceKm": 1874.5,
+      "elevationM": 13242
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "187h 50m",
+      "activities": 192,
+      "distanceKm": 1874.5,
+      "elevationM": 13242
+    },
+    "highlight": "Finished the September Run 100K Challenge",
+    "stravaName": "Akshy Balasubramaniyam"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:26",
+        "label": "400m"
+      },
+      {
+        "time": "2:27",
+        "label": "½ mile"
+      },
+      {
+        "time": "2:54",
+        "label": "1K"
+      },
+      {
+        "time": "6:34",
+        "label": "1 mile"
+      },
+      {
+        "time": "15:36",
+        "label": "2 mile"
+      },
+      {
+        "time": "24:50",
+        "label": "5K"
+      },
+      {
+        "time": "51:32",
+        "label": "10K"
+      },
+      {
+        "time": "1:17:04",
+        "label": "15K"
+      },
+      {
+        "time": "1:22:43",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:43:23",
+        "label": "20K"
+      },
+      {
+        "time": "1:49:48",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "3:01:33",
+        "label": "30K"
+      },
+      {
+        "time": "4:24:12",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Shaghig",
+    "recent": {
+      "timePerWeek": "2h 45m",
+      "activitiesPerWeek": 3,
+      "distancePerWeekKm": 26.9,
+      "elevationPerWeekM": 182
+    },
+    "allTime": {
+      "time": "171h 45m",
+      "activities": 226,
+      "distanceKm": 1656.9,
+      "elevationM": 12492
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "128h 2m",
+      "activities": 152,
+      "distanceKm": 1215.8,
+      "elevationM": 9335
+    },
+    "highlight": "Marathon best of 4:24:12",
+    "stravaName": "Shaghig Jouharian"
+  },
+  {
+    "bests": [
+      {
+        "time": "46s",
+        "label": "400m"
+      },
+      {
+        "time": "1:48",
+        "label": "½ mile"
+      },
+      {
+        "time": "2:59",
+        "label": "1K"
+      },
+      {
+        "time": "19:43",
+        "label": "5K"
+      },
+      {
+        "time": "40:37",
+        "label": "10K"
+      },
+      {
+        "time": "1:03:37",
+        "label": "15K"
+      },
+      {
+        "time": "1:08:34",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:26:18",
+        "label": "20K"
+      },
+      {
+        "time": "1:31:34",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "2:21:51",
+        "label": "30K"
+      },
+      {
+        "time": "3:37:19",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Georgii",
+    "recent": {
+      "timePerWeek": "4h 18m",
+      "activitiesPerWeek": 4,
+      "distancePerWeekKm": 41.6,
+      "elevationPerWeekM": 887
+    },
+    "allTime": {
+      "time": "507h 50m",
+      "activities": 703,
+      "distanceKm": 5010.9,
+      "elevationM": 69131
+    },
+    "captured": "19 October 2026",
+    "thisYear": {
+      "time": "233h 45m",
+      "activities": 321,
+      "distanceKm": 2281.7,
+      "elevationM": 35290
+    },
+    "highlight": "Eight runs a week, and 30,535m of climbing this year",
+    "stravaName": "Georgii Ponomarev"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:40",
+        "label": "400m"
+      },
+      {
+        "time": "4:00",
+        "label": "½ mile"
+      },
+      {
+        "time": "5:11",
+        "label": "1K"
+      },
+      {
+        "time": "8:54",
+        "label": "1 mile"
+      },
+      {
+        "time": "18:05",
+        "label": "2 mile"
+      },
+      {
+        "time": "29:08",
+        "label": "5K"
+      },
+      {
+        "time": "59:31",
+        "label": "10K"
+      },
+      {
+        "time": "1:41:41",
+        "label": "15K"
+      },
+      {
+        "time": "1:49:44",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:17:42",
+        "label": "20K"
+      },
+      {
+        "time": "2:42:54",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "4:01:25",
+        "label": "30K"
+      },
+      {
+        "time": "5:56:41",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Sevag",
+    "recent": {
+      "timePerWeek": "2h 47m",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 20.3,
+      "elevationPerWeekM": 166
+    },
+    "allTime": {
+      "time": "43h 1m",
+      "activities": 29,
+      "distanceKm": 341.8,
+      "elevationM": 2821
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "43h 1m",
+      "activities": 29,
+      "distanceKm": 341.8,
+      "elevationM": 2821
+    },
+    "highlight": "Set a 20K best of 2:17:42",
+    "stravaName": "Sevag Sulahian"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:44",
+        "label": "400m"
+      },
+      {
+        "time": "3:49",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:48",
+        "label": "1K"
+      },
+      {
+        "time": "7:54",
+        "label": "1 mile"
+      },
+      {
+        "time": "16:38",
+        "label": "2 mile"
+      },
+      {
+        "time": "26:13",
+        "label": "5K"
+      },
+      {
+        "time": "53:58",
+        "label": "10K"
+      },
+      {
+        "time": "1:33:37",
+        "label": "15K"
+      },
+      {
+        "time": "1:40:50",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:05:25",
+        "label": "20K"
+      },
+      {
+        "time": "2:12:38",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Subhav",
+    "recent": {
+      "timePerWeek": "29m 38s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 4.3,
+      "elevationPerWeekM": 0
+    },
+    "allTime": {
+      "time": "43h 22m",
+      "activities": 58,
+      "distanceKm": 408.6,
+      "elevationM": 2729
+    },
+    "captured": "19 October 2026",
+    "location": "Brooklyn, New York",
+    "thisYear": {
+      "time": "43h 22m",
+      "activities": 58,
+      "distanceKm": 408.6,
+      "elevationM": 2729
+    },
+    "highlight": "Took the course record on Return From The Sea!",
+    "stravaName": "Subhav Ramnani"
+  },
+  {
+    "bests": [
+      {
+        "time": "45s",
+        "label": "400m"
+      },
+      {
+        "time": "1:41",
+        "label": "½ mile"
+      },
+      {
+        "time": "2:14",
+        "label": "1K"
+      },
+      {
+        "time": "3:46",
+        "label": "1 mile"
+      },
+      {
+        "time": "9:51",
+        "label": "2 mile"
+      },
+      {
+        "time": "23:05",
+        "label": "5K"
+      },
+      {
+        "time": "50:05",
+        "label": "10K"
+      },
+      {
+        "time": "1:17:57",
+        "label": "15K"
+      },
+      {
+        "time": "1:23:38",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:44:53",
+        "label": "20K"
+      },
+      {
+        "time": "1:50:50",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "2:42:15",
+        "label": "30K"
+      },
+      {
+        "time": "3:56:10",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Mehrdad",
+    "recent": {
+      "timePerWeek": "0h 0m",
+      "activitiesPerWeek": 0,
+      "distancePerWeekKm": 0,
+      "elevationPerWeekM": 0
+    },
+    "allTime": {
+      "time": "342h 6m",
+      "activities": 266,
+      "distanceKm": 2788.5,
+      "elevationM": 34121
+    },
+    "captured": "19 October 2026",
+    "location": "Tehran",
+    "thisYear": {
+      "time": "1h 4m",
+      "activities": 2,
+      "distanceKm": 9.3,
+      "elevationM": 48
+    },
+    "highlight": "Kick boxer and marathon runner",
+    "stravaName": "Mehrdad Janboori"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:10",
+        "label": "400m"
+      },
+      {
+        "time": "2:46",
+        "label": "½ mile"
+      },
+      {
+        "time": "2:37",
+        "label": "1K"
+      },
+      {
+        "time": "6:26",
+        "label": "1 mile"
+      },
+      {
+        "time": "18:37",
+        "label": "2 mile"
+      },
+      {
+        "time": "35:29",
+        "label": "5K"
+      }
+    ],
+    "member": "Mariam",
+    "recent": {
+      "timePerWeek": "0h 0m",
+      "activitiesPerWeek": 0,
+      "distancePerWeekKm": 0,
+      "elevationPerWeekM": 0
+    },
+    "allTime": {
+      "time": "8h 35m",
+      "activities": 13,
+      "distanceKm": 77.3,
+      "elevationM": 591
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "8h 35m",
+      "activities": 13,
+      "distanceKm": 77.3,
+      "elevationM": 591
+    },
+    "stravaName": "Mariamik Sahakyan"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:45",
+        "label": "400m"
+      },
+      {
+        "time": "4:03",
+        "label": "½ mile"
+      },
+      {
+        "time": "5:10",
+        "label": "1K"
+      },
+      {
+        "time": "9:00",
+        "label": "1 mile"
+      },
+      {
+        "time": "18:35",
+        "label": "2 mile"
+      },
+      {
+        "time": "30:07",
+        "label": "5K"
+      },
+      {
+        "time": "1:01:32",
+        "label": "10K"
+      }
+    ],
+    "member": "Agnesa",
+    "recent": {
+      "timePerWeek": "51m 13s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 7.6,
+      "elevationPerWeekM": 63
+    },
+    "allTime": {
+      "time": "46h 49m",
+      "activities": 76,
+      "distanceKm": 366,
+      "elevationM": 3091
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "46h 49m",
+      "activities": 76,
+      "distanceKm": 366,
+      "elevationM": 3091
+    },
+    "highlight": "Third-fastest ever up Saryan from Mashtots (2:28)",
+    "stravaName": "Agnesa Galstyan"
+  },
+  {
+    "bests": [
+      {
+        "time": "54s",
+        "label": "400m"
+      },
+      {
+        "time": "3:00",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:24",
+        "label": "1K"
+      },
+      {
+        "time": "4:57",
+        "label": "1 mile"
+      },
+      {
+        "time": "14:56",
+        "label": "2 mile"
+      },
+      {
+        "time": "23:25",
+        "label": "5K"
+      },
+      {
+        "time": "48:22",
+        "label": "10K"
+      },
+      {
+        "time": "1:39:46",
+        "label": "15K"
+      },
+      {
+        "time": "1:48:35",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:17:53",
+        "label": "20K"
+      },
+      {
+        "time": "2:25:07",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "3:36:17",
+        "label": "30K"
+      },
+      {
+        "time": "5:10:26",
+        "label": "Marathon"
+      },
+      {
+        "time": "9:51:09",
+        "label": "50K"
+      }
+    ],
+    "member": "Aliya",
+    "recent": {
+      "timePerWeek": "1h 29m",
+      "activitiesPerWeek": 0,
+      "distancePerWeekKm": 7.1,
+      "elevationPerWeekM": 423
+    },
+    "allTime": {
+      "time": "79h 53m",
+      "activities": 40,
+      "distanceKm": 570.7,
+      "elevationM": 27740
+    },
+    "captured": "19 October 2026",
+    "location": "Seattle, Washington",
+    "thisYear": {
+      "time": "5h 56m",
+      "activities": 1,
+      "distanceKm": 28.6,
+      "elevationM": 1693
+    },
+    "highlight": "A 50K in 9:51:09, and 1,006 m of climbing in one morning",
+    "stravaName": "Ellie • Aliya • Hands"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:01",
+        "label": "400m"
+      },
+      {
+        "time": "2:38",
+        "label": "½ mile"
+      },
+      {
+        "time": "3:55",
+        "label": "1K"
+      },
+      {
+        "time": "7:49",
+        "label": "1 mile"
+      },
+      {
+        "time": "17:16",
+        "label": "2 mile"
+      },
+      {
+        "time": "27:49",
+        "label": "5K"
+      },
+      {
+        "time": "56:34",
+        "label": "10K"
+      },
+      {
+        "time": "1:31:24",
+        "label": "15K"
+      },
+      {
+        "time": "1:38:52",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:03:29",
+        "label": "20K"
+      },
+      {
+        "time": "2:10:46",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Hovig",
+    "recent": {
+      "timePerWeek": "14m 23s",
+      "activitiesPerWeek": 0,
+      "distancePerWeekKm": 2.5,
+      "elevationPerWeekM": 20
+    },
+    "allTime": {
+      "time": "6h 43m",
+      "activities": 8,
+      "distanceKm": 68.2,
+      "elevationM": 567
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "6h 43m",
+      "activities": 8,
+      "distanceKm": 68.2,
+      "elevationM": 567
+    },
+    "highlight": "Ran his fastest ever half marathon (2:10:46)",
+    "stravaName": "Ohanes Battalian"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:30",
+        "label": "400m"
+      },
+      {
+        "time": "4:32",
+        "label": "½ mile"
+      },
+      {
+        "time": "5:57",
+        "label": "1K"
+      },
+      {
+        "time": "11:16",
+        "label": "1 mile"
+      },
+      {
+        "time": "26:08",
+        "label": "2 mile"
+      },
+      {
+        "time": "51:32",
+        "label": "5K"
+      }
+    ],
+    "member": "Hamid",
+    "recent": {
+      "timePerWeek": "29m 34s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 3.8,
+      "elevationPerWeekM": 33
+    },
+    "allTime": {
+      "time": "6h 33m",
+      "activities": 7,
+      "distanceKm": 52.8,
+      "elevationM": 132
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "4h 1m",
+      "activities": 5,
+      "distanceKm": 33.6,
+      "elevationM": 132
+    },
+    "stravaName": "Hamid Rp"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:33",
+        "label": "400m"
+      },
+      {
+        "time": "3:57",
+        "label": "½ mile"
+      },
+      {
+        "time": "5:02",
+        "label": "1K"
+      },
+      {
+        "time": "15:46",
+        "label": "2 mile"
+      },
+      {
+        "time": "28:55",
+        "label": "5K"
+      },
+      {
+        "time": "59:43",
+        "label": "10K"
+      },
+      {
+        "time": "1:46:31",
+        "label": "15K"
+      },
+      {
+        "time": "1:54:22",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:32:34",
+        "label": "20K"
+      },
+      {
+        "time": "2:43:45",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Vahe",
+    "recent": {
+      "timePerWeek": "1h 10m",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 10.1,
+      "elevationPerWeekM": 79
+    },
+    "allTime": {
+      "time": "18h 37m",
+      "activities": 24,
+      "distanceKm": 170.7,
+      "elevationM": 1271
+    },
+    "captured": "19 October 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "16h 51m",
+      "activities": 22,
+      "distanceKm": 154,
+      "elevationM": 1102
+    },
+    "highlight": "Fastest ever two miles on an October morning (15:46)",
+    "stravaName": "Vahe Tildian"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:43",
+        "label": "400m"
+      },
+      {
+        "time": "3:51",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:48",
+        "label": "1K"
+      },
+      {
+        "time": "7:53",
+        "label": "1 mile"
+      },
+      {
+        "time": "16:30",
+        "label": "2 mile"
+      },
+      {
+        "time": "27:21",
+        "label": "5K"
+      },
+      {
+        "time": "56:49",
+        "label": "10K"
+      },
+      {
+        "time": "1:29:31",
+        "label": "15K"
+      },
+      {
+        "time": "1:36:32",
+        "label": "10 mile"
+      },
+      {
+        "time": "2:02:23",
+        "label": "20K"
+      },
+      {
+        "time": "2:10:03",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Victor",
+    "recent": {
+      "timePerWeek": "1h 9m",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 10.3,
+      "elevationPerWeekM": 41
+    },
+    "allTime": {
+      "time": "24h 56m",
+      "activities": 34,
+      "distanceKm": 233,
+      "elevationM": 1228
+    },
+    "captured": "19 October 2026",
+    "location": "Kraków",
+    "thisYear": {
+      "time": "18h 59m",
+      "activities": 25,
+      "distanceKm": 175.9,
+      "elevationM": 775
+    },
+    "stravaName": "Victor Avtandilyan"
+  },
+  {
+    "bests": [
+      {
+        "time": "2:17",
+        "label": "400m"
+      },
+      {
+        "time": "4:58",
+        "label": "½ mile"
+      },
+      {
+        "time": "6:16",
+        "label": "1K"
+      },
+      {
+        "time": "10:45",
+        "label": "1 mile"
+      },
+      {
+        "time": "23:22",
+        "label": "2 mile"
+      },
+      {
+        "time": "36:35",
+        "label": "5K"
+      }
+    ],
+    "member": "Vesal",
+    "recent": {
+      "timePerWeek": "50m 20s",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 7.4,
+      "elevationPerWeekM": 64
+    },
+    "allTime": {
+      "time": "6h 44m",
+      "activities": 14,
+      "distanceKm": 57.9,
+      "elevationM": 459
+    },
+    "captured": "3 November 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "6h 44m",
+      "activities": 14,
+      "distanceKm": 57.9,
+      "elevationM": 459
+    },
+    "stravaName": "Vesal ✨"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:38",
+        "label": "400m"
+      },
+      {
+        "time": "3:19",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:09",
+        "label": "1K"
+      },
+      {
+        "time": "6:56",
+        "label": "1 mile"
+      },
+      {
+        "time": "14:16",
+        "label": "2 mile"
+      },
+      {
+        "time": "22:41",
+        "label": "5K"
+      }
+    ],
+    "member": "Albert",
+    "recent": {
+      "timePerWeek": "43m 27s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 6.2,
+      "elevationPerWeekM": 44
+    },
+    "allTime": {
+      "time": "6h 51m",
+      "activities": 6,
+      "distanceKm": 67.1,
+      "elevationM": 274
+    },
+    "captured": "4 November 2026",
+    "thisYear": {
+      "time": "6h 51m",
+      "activities": 6,
+      "distanceKm": 67.1,
+      "elevationM": 274
+    },
+    "stravaName": "Albert Khotsoyan"
+  },
+  {
+    "bests": [
+      {
+        "time": "2:23",
+        "label": "400m"
+      },
+      {
+        "time": "5:08",
+        "label": "½ mile"
+      },
+      {
+        "time": "6:29",
+        "label": "1K"
+      },
+      {
+        "time": "11:49",
+        "label": "1 mile"
+      },
+      {
+        "time": "23:57",
+        "label": "2 mile"
+      },
+      {
+        "time": "37:46",
+        "label": "5K"
+      }
+    ],
+    "member": "Armaghan",
+    "recent": {
+      "timePerWeek": "1h 1m",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 7.9,
+      "elevationPerWeekM": 60
+    },
+    "allTime": {
+      "time": "5h 21m",
+      "activities": 10,
+      "distanceKm": 42.1,
+      "elevationM": 323
+    },
+    "captured": "4 November 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "5h 21m",
+      "activities": 10,
+      "distanceKm": 42.1,
+      "elevationM": 323
+    },
+    "stravaName": "armaghan ghasemi"
+  },
+  {
+    "bests": [
+      {
+        "time": "2:24",
+        "label": "400m"
+      },
+      {
+        "time": "5:05",
+        "label": "½ mile"
+      },
+      {
+        "time": "6:52",
+        "label": "1K"
+      },
+      {
+        "time": "12:05",
+        "label": "1 mile"
+      },
+      {
+        "time": "25:18",
+        "label": "2 mile"
+      },
+      {
+        "time": "41:11",
+        "label": "5K"
+      }
+    ],
+    "member": "Elena",
+    "recent": {
+      "timePerWeek": "20m 15s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 2.5,
+      "elevationPerWeekM": 16
+    },
+    "allTime": {
+      "time": "7h 7m",
+      "activities": 11,
+      "distanceKm": 49.7,
+      "elevationM": 350
+    },
+    "captured": "4 November 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "7h 7m",
+      "activities": 11,
+      "distanceKm": 49.7,
+      "elevationM": 350
+    },
+    "stravaName": "Elena Avakian"
+  },
+  {
+    "bests": [
+      {
+        "time": "6:53",
+        "label": "1 mile"
+      },
+      {
+        "time": "14:30",
+        "label": "2 mile"
+      },
+      {
+        "time": "22:39",
+        "label": "5K"
+      },
+      {
+        "time": "47:44",
+        "label": "10K"
+      },
+      {
+        "time": "1:15:33",
+        "label": "15K"
+      },
+      {
+        "time": "1:21:12",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:40:30",
+        "label": "20K"
+      },
+      {
+        "time": "1:46:12",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Lyova",
+    "recent": {
+      "timePerWeek": "36m 19s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 6.9,
+      "elevationPerWeekM": 58
+    },
+    "allTime": {
+      "time": "12h 45m",
+      "activities": 14,
+      "distanceKm": 132.1,
+      "elevationM": 1101
+    },
+    "captured": "4 November 2026",
+    "thisYear": {
+      "time": "12h 45m",
+      "activities": 14,
+      "distanceKm": 132.1,
+      "elevationM": 1101
+    },
+    "stravaName": "Lyova Hanesoghlian"
+  },
+  {
+    "bests": [
+      {
+        "time": "3:22",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:33",
+        "label": "1K"
+      },
+      {
+        "time": "8:55",
+        "label": "1 mile"
+      },
+      {
+        "time": "20:13",
+        "label": "2 mile"
+      },
+      {
+        "time": "55:24",
+        "label": "10K"
+      }
+    ],
+    "member": "Mahsa",
+    "recent": {
+      "timePerWeek": "51m 24s",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 8.2,
+      "elevationPerWeekM": 53
+    },
+    "allTime": {
+      "time": "3h 25m",
+      "activities": 8,
+      "distanceKm": 32.8,
+      "elevationM": 213
+    },
+    "captured": "4 November 2026",
+    "thisYear": {
+      "time": "3h 25m",
+      "activities": 8,
+      "distanceKm": 32.8,
+      "elevationM": 213
+    },
+    "stravaName": "Mahsa Mehraban"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:49",
+        "label": "400m"
+      },
+      {
+        "time": "3:55",
+        "label": "½ mile"
+      },
+      {
+        "time": "4:57",
+        "label": "1K"
+      },
+      {
+        "time": "8:23",
+        "label": "1 mile"
+      },
+      {
+        "time": "18:06",
+        "label": "2 mile"
+      },
+      {
+        "time": "28:52",
+        "label": "5K"
+      },
+      {
+        "time": "59:35",
+        "label": "10K"
+      }
+    ],
+    "member": "Nika",
+    "recent": {
+      "timePerWeek": "36m 18s",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 5.7,
+      "elevationPerWeekM": 37
+    },
+    "allTime": {
+      "time": "8h 37m",
+      "activities": 16,
+      "distanceKm": 84.2,
+      "elevationM": 224
+    },
+    "captured": "4 November 2026",
+    "thisYear": {
+      "time": "7h 40m",
+      "activities": 15,
+      "distanceKm": 74.8,
+      "elevationM": 197
+    },
+    "stravaName": "Nika Makhatadze"
+  },
+  {
+    "bests": [
+      {
+        "time": "1:44:56",
+        "label": "Half-Marathon"
+      }
+    ],
+    "member": "Sergey",
+    "source": "his watch, sent to the club chat",
+    "captured": "3 November 2026"
+  },
+  {
+    "bests": [
+      {
+        "time": "2:02",
+        "label": "400m"
+      },
+      {
+        "time": "4:30",
+        "label": "½ mile"
+      },
+      {
+        "time": "5:49",
+        "label": "1K"
+      },
+      {
+        "time": "9:37",
+        "label": "1 mile"
+      },
+      {
+        "time": "21:11",
+        "label": "2 mile"
+      },
+      {
+        "time": "33:41",
+        "label": "5K"
+      }
+    ],
+    "member": "Sona",
+    "recent": {
+      "timePerWeek": "23m 4s",
+      "activitiesPerWeek": 1,
+      "distancePerWeekKm": 3.5,
+      "elevationPerWeekM": 24
+    },
+    "allTime": {
+      "time": "1h 32m",
+      "activities": 3,
+      "distanceKm": 14,
+      "elevationM": 96
+    },
+    "captured": "4 November 2026",
+    "location": "Yerevan",
+    "thisYear": {
+      "time": "1h 32m",
+      "activities": 3,
+      "distanceKm": 14,
+      "elevationM": 96
+    },
+    "stravaName": "Sona Aznawooddian"
+  },
+  {
+    "bests": [
+      {
+        "time": "22:33",
+        "label": "5K"
+      },
+      {
+        "time": "47:00",
+        "label": "10K"
+      },
+      {
+        "time": "1:11:31",
+        "label": "15K"
+      },
+      {
+        "time": "1:16:45",
+        "label": "10 mile"
+      },
+      {
+        "time": "1:36:18",
+        "label": "20K"
+      },
+      {
+        "time": "1:41:51",
+        "label": "Half-Marathon"
+      },
+      {
+        "time": "2:27:15",
+        "label": "30K"
+      },
+      {
+        "time": "3:32:22",
+        "label": "Marathon"
+      }
+    ],
+    "member": "Zuzana",
+    "recent": {
+      "timePerWeek": "1h 45m",
+      "activitiesPerWeek": 2,
+      "distancePerWeekKm": 17.9,
+      "elevationPerWeekM": 146
+    },
+    "allTime": {
+      "time": "532h 57m",
+      "activities": 616,
+      "distanceKm": 5501.8,
+      "elevationM": 65168
+    },
+    "captured": "4 November 2026",
+    "thisYear": {
+      "time": "72h 19m",
+      "activities": 99,
+      "distanceKm": 759.5,
+      "elevationM": 6515
+    },
+    "stravaName": "Zuzana Urbanová"
+  }
+]

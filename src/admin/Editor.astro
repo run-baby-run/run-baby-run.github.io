@@ -1,0 +1,79 @@
+---
+import type { Collection } from './collections';
+import { suggestions } from '../lib/server/db';
+
+interface Props {
+  collection: Collection;
+  id: string | null;
+  data: Record<string, any>;
+  updatedAt?: string;
+}
+
+const { collection, id, data, updatedAt } = Astro.props;
+const state = {
+  collection: collection.name,
+  fields: collection.fields,
+  id,
+  data,
+  suggestions: await suggestions(),
+  back: collection.name === 'settings' ? '/admin' : `/admin/${collection.name}`,
+};
+const viewUrl =
+  id && collection.name === 'posts' ? `/blog/${data.slug}` :
+  id && collection.name === 'races' ? '/races' :
+  id && collection.name === 'diary' ? '/diary' :
+  id && collection.name === 'members' ? '/members' :
+  id && collection.name === 'stats' ? `/athletes/${String(data.member ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}` :
+  undefined;
+---
+
+<form class="editor" novalidate data-editor>
+  <div class="fields" data-root></div>
+  <div class="bar">
+    <button class="btn primary" type="submit">Save{id ? '' : ` ${collection.singular}`}</button>
+    <a class="btn" href={state.back}>Cancel</a>
+    {viewUrl && <a class="muted" href={viewUrl} target="_blank" rel="noopener">View on site ↗</a>}
+    <span class="spacer"></span>
+    {updatedAt && <small class="muted">Last saved {new Date(updatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Yerevan' })}</small>}
+    {id && collection.name !== 'settings' && <button class="btn danger" type="button" data-delete>Delete</button>}
+  </div>
+  <ul class="errors" data-errors hidden></ul>
+</form>
+
+<script type="application/json" data-editor-state set:html={JSON.stringify(state).replace(/</g, '\\u003c')} />
+
+<script>
+  import { mountEditor } from './form';
+  mountEditor();
+</script>
+
+<style is:global>
+  .editor { display: grid; gap: 1.25rem; }
+  .fields { display: grid; gap: 1rem; }
+  .field { display: grid; gap: 0.3rem; }
+  .field > label, .group > legend { font-weight: 700; }
+  .field .req { color: var(--pink-text); }
+  .field .help { font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
+  .editor input[type='text'], .editor input[type='number'], .editor input[type='date'], .editor input[type='time'],
+  .editor input[type='url'], .editor input[type='email'], .editor select, .editor textarea {
+    font: inherit; width: 100%; padding: 0.55rem 0.75rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff;
+  }
+  .editor textarea { min-height: 6rem; resize: vertical; line-height: 1.45; }
+  .editor textarea.markdown { min-height: 28rem; font: 14px/1.55 ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+  .editor .invalid { border-color: var(--red) !important; background: #fff5f3 !important; }
+  .group { border: 2px solid var(--ink); border-radius: var(--radius); padding: 1rem 1.1rem 1.1rem; background: #fff; display: grid; gap: 0.9rem; margin: 0; }
+  .group .group { background: var(--cream); }
+  .row-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+  .list-item { border: 2px dashed var(--ink-soft); border-radius: 12px; padding: 0.75rem; display: grid; gap: 0.6rem; background: var(--cream); }
+  .list-item.compact { grid-template-columns: 1fr auto; align-items: end; border: 0; padding: 0; background: none; }
+  .list-item.compact .help { display: none; }
+  .list-item.compact .field > label { font-size: 0.8rem; color: var(--ink-soft); }
+  .list-item.compact + .list-item.compact .field > label { display: none; }
+  .fields:has(> .list-item.compact) { gap: 0.4rem; }
+  .list-item .item-tools { display: flex; gap: 0.35rem; justify-content: flex-end; }
+  .image-field { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .image-field img { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; border: 2px solid var(--ink); background: var(--cream-deep); }
+  .bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 0.9rem 0; background: linear-gradient(transparent, var(--cream) 30%); }
+  .bar .spacer { flex: 1; }
+  .errors { margin: 0; padding: 0.75rem 1rem 0.75rem 2rem; border: 2px solid var(--red); border-radius: 12px; color: var(--red); background: #fff5f3; }
+</style>
